@@ -1,0 +1,37 @@
+# Cancellation Policy
+
+`POST backend/Hotels/ChargeConditions`
+
+> Returns the cancellation/charge policy for one or more rooms, before booking. Recommended before `Book` so the guest can see cancellation terms.
+
+## Request body
+
+| Field | Type | Notes |
+|---|---|---|
+| `searchToken` | string | `SearchToken` from `BeginHotelSearch`. |
+| `roomBTokenList` | array of string | One or more room `bToken` values (from `GetHotels`/`HotelInfo` results) to check. Send every room token in a multi-room booking. |
+| `language` | string | Language for the returned policy text, e.g. `"He"` or `"En"`. |
+
+## Response
+
+| Field | Type | Notes |
+|---|---|---|
+| `hasErrors` / `errorMessage` | | see [Conventions](Conventions-and-Error-Handling) |
+| `sessionExpired` | bool | Set (with nothing else populated) if `searchToken` doesn't resolve. |
+| `cancellationPolicy` | object | Cancellation fee schedule — see fields below. |
+
+`cancellationPolicy` typically includes:
+
+| Field | Notes |
+|---|---|
+| `cancellationLimitDate` | The date/time after which cancelling incurs a charge (or the booking becomes non-refundable). |
+| `cancellationDesc` | Human-readable policy text. |
+| `hotelRooms` | Per-room breakdown: `{ desc, roomPriceBreakdown: [ { toDate, price: { gross, tax } } ] }` — the fee that applies if cancelled by each date tier. |
+
+## Notes
+
+- No client-side validation is skipped here beyond token lookup — there's no separate "fields required" check, so make sure `roomBTokenList` isn't empty.
+- A room is generally considered **non-refundable right now** if `cancellationLimitDate` is on or before the current date/time — use this to flag "non-refundable" badges in your UI ahead of time (this same check is what powers the "free cancellation" filter after [`BeginHotelSearch`](Hotel-Search)).
+- Typical usage: call when the user opens a "cancellation policy" link/icon on a specific room, passing that room's `bToken` (or all room tokens in the room-class, for multi-room bookings).
+
+Continue to [Live Room Re-check](Live-Room-Recheck) once the guest is ready to book.
