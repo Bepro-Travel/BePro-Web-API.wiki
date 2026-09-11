@@ -65,6 +65,7 @@ This is also the exact order documented in the backend's own Swagger description
 | [Live Room Re-check](Live-Room-Recheck) | `BeginOneHotelSearch`, `GetOneHotelSearchData` |
 | [Booking](Booking) | `Book`, `BookComplete`, payment redirect flow |
 | [Data Models](Data-Models) | Shared types referenced from multiple endpoints (`Hotel`, `RoomClass`, `Price`, guest/pax model, payment settings) |
+| [Code Examples](Code-Examples) | Full runnable examples of this flow in Python, curl, Postman and .NET/C# |
 
 ## Quick reference: all endpoints
 

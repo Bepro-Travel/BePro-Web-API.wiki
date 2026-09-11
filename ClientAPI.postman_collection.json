@@ -1,0 +1,685 @@
+{
+  "info": {
+    "_postman_id": "e696d720-4564-49c1-a341-6f7ad4fddd30",
+    "name": "BePro V23 - Client Hotel API",
+    "description": "Hotel search & booking API for external API clients. Single-file collection - all variables (baseUrl, credentials, tokens captured between steps) live on the collection itself (Collection -> Variables tab), no separate environment file needed.\n\n## Flow (call in this order)\n\n1. **GetAPIBearer** - exchange your Basic Auth credentials for a Bearer JWT.\n    \n2. **GetGooglePrediction** - turn a free-text destination (e.g. \"Berlin, Germany\") into Google place candidates.\n    \n3. **GetGooglePredictionDetails** - resolve a chosen place_id into city/country/lat/lon for BeginHotelSearch.\n    \n4. **BeginHotelSearch** - start an async hotel search, get SearchToken/SysToken.\n    \n5. **GetHotels** - poll for hotel results using SearchToken/SysToken (call repeatedly until poolingFinished=true; each call only returns hotels that arrived since the previous call, so accumulate them client-side).\n    \n6. **HotelInfo** - get full details for a chosen hotel/room.\n    \n7. **ChargeConditions** - get cancellation policy for a chosen room before booking.\n    \n8. **BeginOneHotelSearch** - re-check the chosen room live with the supplier right before booking (recommended - prices/availability can change).\n    \n9. **GetOneHotelSearchData** - poll the re-check started in step 8 until poolingFinished=true; use the refreshed room/price from here.\n    \n10. **Book** - create a held (unpaid/unconfirmed) booking, get an OrderId.\n    \n11. **BookComplete** - confirm the booking with guest details and payment choice.\n    \n\n## Auth\n\nEvery request except GetAPIBearer uses `Authorization: Bearer {{bearerToken}}` (set at the collection level). GetAPIBearer itself uses HTTP Basic Auth with the username/password issued to you.\n\n## Variables\n\nOpen the collection's Variables tab and fill in `baseUrl`, `clientBasicUser`, `clientBasicPass`. The rest (`bearerToken`, `placeId`, `destinationCity`, `destinationCountryCode`, `destinationLat`, `destinationLon`, `searchToken`, `sysToken`, `oneHotelSearchToken`, `orderId`) are captured automatically by the test scripts on each request as you run the collection top to bottom. `hotelUkey`, `roomBToken`, `roomId` and `hotelItemCode` must be copied in manually from the GetHotels response - picking a hotel/room is a business decision, not something the collection can automate. See `Postman/README.md` for the full walkthrough.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "23632740"
+  },
+  "item": [
+    {
+      "name": "1. GetAPIBearer",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+              "var raw = pm.response.text();",
+              "var token = raw;",
+              "try {",
+              "    var parsed = JSON.parse(raw);",
+              "    if (typeof parsed === 'string') { token = parsed; }",
+              "} catch (e) { /* raw text response, use as-is */ }",
+              "pm.collectionVariables.set('bearerToken', token);",
+              "pm.test('Bearer token captured', function () { pm.expect(token).to.be.a('string').and.not.empty; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{clientBasicUser}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{clientBasicPass}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/backend/Account/GetAPIBearer",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "backend",
+            "Account",
+            "GetAPIBearer"
+          ]
+        },
+        "description": "Step 1. Exchanges your Basic Auth credentials (issued to you, stored server-side under appsettings `ClientSwagger`) for a Bearer JWT. The response body is the raw token string (may be JSON-quoted or plain text depending on server content negotiation - the test script below handles both). Use the returned token as `Authorization: Bearer <token>` on every other call."
+      },
+      "response": []
+    },
+    {
+      "name": "2. GetGooglePrediction",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+              "var json = pm.response.json();",
+              "pm.test('No errors', function () { pm.expect(json.hasErrors).to.eql(false); });",
+              "var google = JSON.parse(json.googleResponse);",
+              "var predictions = google.predictions || [];",
+              "pm.test('Has predictions', function () { pm.expect(predictions.length).to.be.above(0); });",
+              "if (predictions.length) {",
+              "    pm.collectionVariables.set('placeId', predictions[0].place_id);",
+              "    console.log('Picked placeId:', predictions[0].place_id, '-', predictions[0].description);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"Berlin, Germany\",\n  \"prefix\": \"htlpred\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/backend/Utils/GetGooglePrediction",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "backend",
+            "Utils",
+            "GetGooglePrediction"
+          ]
+        },
+        "description": "Step 2. Turns a free-text destination (`query`) into Google Places Autocomplete candidates. `prefix` is just a Redis cache-key namespace (e.g. `htlpred`) - any short constant string works. The response's `googleResponse` field is the raw Google `predictions[]` JSON (as a string) - each entry has a `place_id` and human-readable `description`. When several candidates come back, a real integration should let the user pick; this collection auto-picks the first one.\n\nSaves `placeId` (first prediction's `place_id`) for use in GetGooglePredictionDetails."
+      },
+      "response": []
+    },
+    {
+      "name": "3. GetGooglePredictionDetails",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+              "var json = pm.response.json();",
+              "pm.test('No errors', function () { pm.expect(json.hasErrors).to.eql(false); });",
+              "var google = JSON.parse(json.googleResponse);",
+              "var place = google.result || {};",
+              "var components = place.address_components || [];",
+              "var country = components.find(function (c) { return (c.types || []).indexOf('country') !== -1; });",
+              "var locality = components.find(function (c) { return (c.types || []).indexOf('locality') !== -1; });",
+              "var city = place.name || (locality && locality.long_name) || place.formatted_address;",
+              "var location = (place.geometry || {}).location || {};",
+              "pm.test('Has location', function () { pm.expect(location.lat).to.exist; pm.expect(location.lng).to.exist; });",
+              "pm.collectionVariables.set('destinationCity', city);",
+              "pm.collectionVariables.set('destinationCountryCode', country ? country.short_name.toUpperCase() : '');",
+              "pm.collectionVariables.set('destinationLat', location.lat);",
+              "pm.collectionVariables.set('destinationLon', location.lng);",
+              "console.log('Resolved destination:', city, country && country.short_name, location.lat, location.lng);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"placeId\": \"{{placeId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/backend/Utils/GetGooglePredictionDetails",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "backend",
+            "Utils",
+            "GetGooglePredictionDetails"
+          ]
+        },
+        "description": "Step 3. Resolves the `placeId` from GetGooglePrediction into the city/country/lat/lon that BeginHotelSearch needs. The response's `googleResponse` field is the raw Google Place Details JSON (as a string) under `result`: `result.name`/`result.formatted_address` for the display name, `result.address_components[]` (look for the entry whose `types` contains `country`, use its `short_name`) for the 2-letter country code, and `result.geometry.location.lat`/`.lng` for coordinates.\n\nSaves `destinationCity`, `destinationCountryCode`, `destinationLat`, `destinationLon` for BeginHotelSearch."
+      },
+      "response": []
+    },
+    {
+      "name": "4. BeginHotelSearch",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+              "var json = pm.response.json();",
+              "pm.test('No errors', function () { pm.expect(json.hasErrors).to.eql(false); });",
+              "if (json.searchToken) pm.collectionVariables.set('searchToken', json.searchToken);",
+              "if (json.sysToken) pm.collectionVariables.set('sysToken', json.sysToken);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"checkIn\": \"2026-10-01\",\n  \"checkOut\": \"2026-10-05\",\n  \"starRating\": 0,\n  \"nationality\": \"IL\",\n  \"searchRadius\": 8,\n  \"city\": \"{{destinationCity}}\",\n  \"id\": \"{{destinationCountryCode}}\",\n  \"lat\": {{destinationLat}},\n  \"lon\": {{destinationLon}},\n  \"roomsString\": \"2;\",\n  \"recaptchaToken\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/backend/Hotels/BeginHotelSearch",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "backend",
+            "Hotels",
+            "BeginHotelSearch"
+          ]
+        },
+        "description": "Step 4. Starts an async hotel search. `city`/`id`/`lat`/`lon` come from GetGooglePredictionDetails (step 3) - `id` is the 2-letter country code, not a city id. (You can instead pass `id: \"XX\"` for a free-text search with no specific destination id - the server clears it and widens the search radius - useful for a quick test without the Google lookup.) `roomsString: \"2;\"` = one room, 2 adults. `recaptchaToken` can usually be left empty if reCAPTCHA enforcement is disabled server-side for your environment; ask BePro if you get a captcha validation error.\n\nSaves `searchToken` and `sysToken` for use in every subsequent call."
+      },
+      "response": []
+    },
+    {
+      "name": "5. GetHotels",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+              "var json = pm.response.json();",
+              "console.log('Hotels in this batch:', (json.hotels || []).length, '| poolingFinished:', json.poolingFinished, '| totalHotelsCount:', json.totalHotelsCount);",
+              "console.log('Tip: copy hotelUkey / roomBToken / roomId / hotelItemCode from a hotel below into the environment before continuing.');",
+              "console.log(JSON.stringify(json.hotels, null, 2));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchToken\": \"{{searchToken}}\",\n  \"sysToken\": \"{{sysToken}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/backend/Hotels/GetHotels",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "backend",
+            "Hotels",
+            "GetHotels"
+          ]
+        },
+        "description": "Step 5. Call this REPEATEDLY (every 1-2 seconds) with the same searchToken/sysToken. Each call only returns hotels that arrived since the previous call (the server drains a queue) - accumulate `hotels[]` across calls yourself. Stop once `poolingFinished` is true.\n\nOnce you have hotels, pick one and manually copy into the environment:\n- `hotelUkey` <- hotels[i].hTUKey (or however the hotel's unique key field is cased in your response - check the raw JSON)\n- for the chosen room in hotels[i].roomClasses[]: `roomBToken` <- that room's BToken, `roomId` <- that room's RCUniqueKey\n- `hotelItemCode` <- the hotel item's code, needed later for BeginOneHotelSearch"
+      },
+      "response": []
+    },
+    {
+      "name": "6. HotelInfo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/backend/Hotels/HotelInfo?searchToken={{searchToken}}&hotelUkey={{hotelUkey}}&RoomBToken={{roomBToken}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "backend",
+            "Hotels",
+            "HotelInfo"
+          ],
+          "query": [
+            {
+              "key": "searchToken",
+              "value": "{{searchToken}}"
+            },
+            {
+              "key": "hotelUkey",
+              "value": "{{hotelUkey}}"
+            },
+            {
+              "key": "RoomBToken",
+              "value": "{{roomBToken}}"
+            },
+            {
+              "key": "afterOneHotelSearch",
+              "value": "false",
+              "disabled": true
+            },
+            {
+              "key": "AIStoreKey",
+              "value": "",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "Returns full hotel details (description, images, fees, check-in policy, rooms) for a hotel/room found in GetHotels. Requires `hotelUkey` and `roomBToken` to already be set in the environment (see step 3)."
+      },
+      "response": []
+    },
+    {
+      "name": "7. ChargeConditions",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchToken\": \"{{searchToken}}\",\n  \"roomBTokenList\": [\"{{roomBToken}}\"],\n  \"language\": \"He\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/backend/Hotels/ChargeConditions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "backend",
+            "Hotels",
+            "ChargeConditions"
+          ]
+        },
+        "description": "Returns the cancellation/charge fee schedule for the chosen room(s). Recommended before booking so the guest can see cancellation terms. `roomBTokenList` can contain more than one BToken to check several rooms at once."
+      },
+      "response": []
+    },
+    {
+      "name": "8. BeginOneHotelSearch",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+              "var json = pm.response.json();",
+              "pm.test('No errors', function () { pm.expect(json.hasErrors).to.eql(false); });",
+              "if (json.searchToken) pm.collectionVariables.set('oneHotelSearchToken', json.searchToken);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchToken\": \"{{searchToken}}\",\n  \"hotels\": [\n    {\n      \"roomBToken\": \"{{roomBToken}}\",\n      \"hotelItemCode\": \"{{hotelItemCode}}\",\n      \"multiRoomsBTokens\": []\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/backend/Hotels/BeginOneHotelSearch",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "backend",
+            "Hotels",
+            "BeginOneHotelSearch"
+          ]
+        },
+        "description": "Step 8. Re-checks the chosen room live with the supplier right before booking, since price/availability can change since the original search. Note: `searchToken` here is the ORIGINAL token from BeginHotelSearch, not a new one.\n\nSaves the new secondary `oneHotelSearchToken` (do not confuse with the original `searchToken` - they are different tokens for different purposes from here on)."
+      },
+      "response": []
+    },
+    {
+      "name": "9. GetOneHotelSearchData",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+              "var json = pm.response.json();",
+              "console.log('poolingFinished:', json.poolingFinished, '| hotels:', (json.hotels || []).length);",
+              "console.log(JSON.stringify(json.hotels, null, 2));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"searchToken\": \"{{oneHotelSearchToken}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/backend/Hotels/GetOneHotelSearchData",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "backend",
+            "Hotels",
+            "GetOneHotelSearchData"
+          ]
+        },
+        "description": "Step 9. Poll this REPEATEDLY with `oneHotelSearchToken` (from step 8) until `poolingFinished` is true (also becomes true automatically after a ~180s server-side timeout). The `hotels[].hotel` in the response carries refreshed price/BToken/RCUniqueKey - if you use afterOneHotelSearch=true on Book/HotelInfo, update your `hotelUkey`/`roomBToken`/`roomId` environment variables from here before continuing."
+      },
+      "response": []
+    },
+    {
+      "name": "10. Book",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+              "var json = pm.response.json();",
+              "pm.test('No errors', function () { pm.expect(json.hasErrors).to.eql(false); });",
+              "if (json.orderId) pm.collectionVariables.set('orderId', json.orderId);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/backend/Hotels/Book?hotelUkey={{hotelUkey}}&searchToken={{oneHotelSearchToken}}&roomId={{roomId}}&Language=He&afterOneHotelSearch=true",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "backend",
+            "Hotels",
+            "Book"
+          ],
+          "query": [
+            {
+              "key": "hotelUkey",
+              "value": "{{hotelUkey}}"
+            },
+            {
+              "key": "searchToken",
+              "value": "{{oneHotelSearchToken}}"
+            },
+            {
+              "key": "roomId",
+              "value": "{{roomId}}"
+            },
+            {
+              "key": "Language",
+              "value": "He"
+            },
+            {
+              "key": "afterOneHotelSearch",
+              "value": "true"
+            }
+          ]
+        },
+        "description": "Step 10. Creates a priced, held (NOT yet confirmed) booking and returns an OrderId. This example uses `afterOneHotelSearch=true`, meaning `searchToken`/`hotelUkey`/`roomId` should be the REFRESHED values from step 9 (GetOneHotelSearchData), not the original search. To skip steps 8-9 (not recommended for real bookings), set `afterOneHotelSearch=false` and use the original `searchToken`/`hotelUkey`/`roomId` from step 5 instead.\n\nSaves `orderId` for BookComplete."
+      },
+      "response": []
+    },
+    {
+      "name": "11. BookComplete",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+              "var json = pm.response.json();",
+              "pm.test('Booking success', function () { pm.expect(json.bookingSuccess).to.eql(true); });",
+              "if (json.paymentUrl) console.log('Redirect the guest to complete payment:', json.paymentUrl);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": {{orderId}},\n  \"language\": \"He\",\n  \"creditCard\": false,\n  \"paxes\": [\n    {\n      \"paxTypeCode\": \"ADT\",\n      \"paxCode\": 1,\n      \"gender\": \"Male\",\n      \"firstName\": \"John\",\n      \"lastName\": \"Doe\",\n      \"email\": \"john.doe@example.com\",\n      \"phone\": \"+972500000000\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/backend/Hotels/BookComplete",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "backend",
+            "Hotels",
+            "BookComplete"
+          ]
+        },
+        "description": "Step 11 (final). Confirms the held booking from step 10 with guest details. `firstName`/`lastName` must be English letters only. Set `creditCard: true` to get a `paymentUrl` back for a hosted card-payment page (there is no raw card number/CVV field on this API - card entry always happens on the hosted page). Add one `paxes[]` entry per guest on the room."
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{bearerToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          "var ua = pm.collectionVariables.get('userAgent');",
+          "if (ua) { pm.request.headers.upsert({ key: 'User-Agent', value: ua }); }"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "v23 domain link"
+    },
+    {
+      "key": "userAgent",
+      "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+    },
+    {
+      "key": "clientBasicUser",
+      "value": "user"
+    },
+    {
+      "key": "clientBasicPass",
+      "value": "password"
+    },
+    {
+      "key": "bearerToken",
+      "value": ""
+    },
+    {
+      "key": "placeId",
+      "value": ""
+    },
+    {
+      "key": "destinationCity",
+      "value": ""
+    },
+    {
+      "key": "destinationCountryCode",
+      "value": ""
+    },
+    {
+      "key": "destinationLat",
+      "value": ""
+    },
+    {
+      "key": "destinationLon",
+      "value": ""
+    },
+    {
+      "key": "searchToken",
+      "value": ""
+    },
+    {
+      "key": "sysToken",
+      "value": ""
+    },
+    {
+      "key": "hotelUkey",
+      "value": ""
+    },
+    {
+      "key": "roomBToken",
+      "value": ""
+    },
+    {
+      "key": "roomId",
+      "value": ""
+    },
+    {
+      "key": "hotelItemCode",
+      "value": ""
+    },
+    {
+      "key": "oneHotelSearchToken",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    }
+  ]
+}
