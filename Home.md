@@ -36,3 +36,4 @@ Runnable examples of the full flow above (steps 1–10), one per language:
 - [Python](https://github.com/Bepro-Travel/BePro-Web-API-Python-Example)
 - [cURL](https://github.com/Bepro-Travel/BePro-Web-API-Curl-Example)
 - [C#](https://github.com/Bepro-Travel/BePro-Web-API-CSharp-Example)
+- [Postman](Postman)
