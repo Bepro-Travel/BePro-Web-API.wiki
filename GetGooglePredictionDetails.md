@@ -20,9 +20,7 @@ This endpoint is rate-limited — see [Conventions & Error Handling](Conventions
 **Extracting what you need**: scan the parsed response's `address_components` for the entries typed `locality` / `postal_town` / `administrative_area_level_2` (city) and `country`, and read the coordinates from the geometry object. Map the result into the four fields `BeginHotelSearch` expects:
 
 ```json
-{
 {"placeId":"ChIJAVkDPzdOqEcRcDteW0YgIQQ"}
-}
 ```
 
 Continue with [`BeginHotelSearch`](BeginHotelSearch) using these four values.
