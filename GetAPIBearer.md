@@ -21,3 +21,21 @@ Take this value and send `Authorization: Bearer <value>` on every other call.
 See [Authentication & Setup](Authentication-and-Setup) for the headers required on every other call.
 
 Continue with [`GetGooglePrediction`](GetGooglePrediction) to resolve a free-text destination, or skip straight to [`BeginHotelSearch`](BeginHotelSearch) if you already have `city`/`id`/`lat`/`lon` for the destination.
+
+## Example
+
+**Request**
+
+```bash
+curl \
+  --request GET \
+  --url 'https://your_company.beprotravel.com/backend/Account/GetAPIBearer' \
+  --user 'CLIENT_USER:CLIENT_PASS' \
+  --header 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36'
+```
+
+**Response**
+
+```
+eyJhbGciOiJ..JWT Token Body...G2pnMn4lgJhg
+```
