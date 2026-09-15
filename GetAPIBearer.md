@@ -39,3 +39,5 @@ curl \
 ```
 eyJhbGciOiJ..JWT Token Body...G2pnMn4lgJhg
 ```
+
+<img width="1514" height="937" alt="image" src="https://github.com/user-attachments/assets/0d70f753-e98d-4ac8-85be-d46e22592dd9" />
