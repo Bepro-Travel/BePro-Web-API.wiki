@@ -28,14 +28,3 @@ All routes below are relative to `BASE_URL` and live under `/backend/...` (e.g. 
 | 9 | [`GetOneHotelSearchData`](GetOneHotelSearchData) | POST | Poll the live re-check |
 | 10 | [`Book`](Book) | POST | Create a held (unpaid) booking |
 | 11 | [`BookComplete`](BookComplete) | POST | Confirm the booking with guest details and payment |
-
-## Pages in this wiki
-
-Each endpoint has its own page — see the [Execution Flow](#execution-flow) table above for links. General/reference pages:
-
-| Page | Covers |
-|---|---|
-| [Authentication & Setup](Authentication-and-Setup) | Required headers, Swagger links (obtaining a token itself is on [GetAPIBearer](GetAPIBearer)) |
-| [Conventions & Error Handling](Conventions-and-Error-Handling) | Response envelope, `HasErrors`, `SessionExpired`, rate limiting |
-| [Data Models](Data-Models) | Shared types referenced from multiple endpoints (`Hotel`, `RoomClass`, `Price`, guest/pax model, payment settings) |
-| [Code Examples](Code-Examples) | Full runnable examples of this flow in Python, curl, Postman and .NET/C# |
