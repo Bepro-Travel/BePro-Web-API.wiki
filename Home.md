@@ -1,16 +1,6 @@
-# Hotel Search & Booking API
+# Hotel Search & Booking API step-by-step guide
 
 This wiki documents the **Client API** — the public HTTP API used to search hotels, price rooms and create bookings. It is the same API surface used internally by the BePro B2B frontend and made available to external API partners.
-
-All endpoints described here are tagged with the OpenAPI group `client` in the backend, and are exposed as a dedicated Swagger document (see [Authentication & Setup](Authentication-and-Setup)).
-
-## Who this is for
-
-External systems that want to:
-1. Let a user search for hotels by destination, dates and occupancy.
-2. Show live-arriving search results, hotel details and room-level cancellation policies.
-3. Re-check price/availability for a specific room right before booking.
-4. Create a held booking and confirm it with guest details and payment.
 
 ## Environment / configuration
 
