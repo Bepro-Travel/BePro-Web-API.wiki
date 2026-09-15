@@ -1,5 +1,3 @@
-
-[BeginHotelSearchFullResponse.json](https://github.com/user-attachments/files/32241619/BeginHotelSearchFullResponse.json)
 `POST backend/Hotels/BeginHotelSearch`
 
 Hotel search is asynchronous: `BeginHotelSearch` starts the search and returns immediately with tokens; [`GetHotels`](GetHotels) is then polled repeatedly to collect results as suppliers respond.
@@ -67,4 +65,6 @@ Every room is separated by `;`. Within a room, the first number is the adult cou
     "hasErrors": false,
     "errorMessage": null
 }
-```           
+```       
+
+Full response json with area polygon: [BeginHotelSearchFullResponse.json](https://github.com/user-attachments/files/32241619/BeginHotelSearchFullResponse.json)    
