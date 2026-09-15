@@ -21,9 +21,6 @@
 - [Book](Book)
 - [BookComplete](BookComplete)
 
-**Reference**
-- [Data Models](Data-Models)
-
 **Example Projects**
 - [Python](https://github.com/Bepro-Travel/BePro-Web-API-Python-Example)
 - [cURL](https://github.com/Bepro-Travel/BePro-Web-API-Curl-Example)
