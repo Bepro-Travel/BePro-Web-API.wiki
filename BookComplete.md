@@ -1,5 +1,3 @@
-# BookComplete
-
 `POST backend/Hotels/BookComplete`
 
 > Step 9 (final): confirms the held booking created by `Book`, with the guest/passenger details and payment choice. If `creditCard` is `true`, redirect the guest to the returned `PaymentUrl` to complete payment.

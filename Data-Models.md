@@ -1,5 +1,3 @@
-# Data Models
-
 Shared types referenced from multiple endpoints across this wiki, to avoid repeating them on every page.
 
 ## Hotel

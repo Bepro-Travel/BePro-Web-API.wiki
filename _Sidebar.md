@@ -1,6 +1,6 @@
 **Hotel Search & Booking API**
 
-[Home](Hotel-Search-&-Booking-API-step‐by‐step-guide)
+[Home](Home)
 
 **Search Flow**
 - [GetAPIBearer](GetAPIBearer)

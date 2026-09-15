@@ -1,5 +1,3 @@
-# GetGooglePredictionDetails
-
 `POST backend/Utils/GetGooglePredictionDetails`
 
 Resolves a `place_id` (from [`GetGooglePrediction`](GetGooglePrediction)) into a full place record, including city, country and coordinates.

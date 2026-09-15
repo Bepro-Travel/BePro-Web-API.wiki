@@ -1,5 +1,3 @@
-# ChargeConditions
-
 `POST backend/Hotels/ChargeConditions`
 
 > Returns the cancellation/charge policy for one or more rooms, before booking. Recommended before `Book` so the guest can see cancellation terms.

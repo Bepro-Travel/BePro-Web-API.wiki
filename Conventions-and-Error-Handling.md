@@ -1,5 +1,3 @@
-# Conventions & Error Handling
-
 These rules apply to **every** endpoint in this API unless a page explicitly says otherwise.
 
 ## Response envelope

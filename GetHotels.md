@@ -1,5 +1,3 @@
-# GetHotels
-
 `POST backend/Hotels/GetHotels`
 
 > Step 3: polls/collects hotel results for a search started with `BeginHotelSearch`. Call this repeatedly (e.g. every 1–2 seconds) with the same `SearchToken`/`SysToken`; each call drains newly arrived hotels since the previous call. Stop polling once `PoolingFinished` is `true`.

@@ -1,5 +1,3 @@
-# HotelInfo
-
 `POST backend/Hotels/HotelInfo`
 
 > Returns detailed hotel information (description, images, fees, check-in policy, rooms) for a hotel found in `GetHotels` (or in `GetOneHotelSearchData` when `afterOneHotelSearch=true`).

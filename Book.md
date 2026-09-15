@@ -1,5 +1,3 @@
-# Book
-
 `POST backend/Hotels/Book`
 
 Booking is a two-step process: `Book` creates a **held, unpaid** booking and returns an `orderId`; [`BookComplete`](BookComplete) confirms it with guest details and a payment choice.

@@ -1,5 +1,3 @@
-# BeginHotelSearch
-
 `POST backend/Hotels/BeginHotelSearch`
 
 Hotel search is asynchronous: `BeginHotelSearch` starts the search and returns immediately with tokens; [`GetHotels`](GetHotels) is then polled repeatedly to collect results as suppliers respond.

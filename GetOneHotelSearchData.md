@@ -1,5 +1,3 @@
-# GetOneHotelSearchData
-
 `POST backend/Hotels/GetOneHotelSearchData`
 
 > Step 7: polls the live one-hotel re-check started by `BeginOneHotelSearch`. Call repeatedly with the secondary `SearchToken` returned by `BeginOneHotelSearch` until `PoolingFinished` is `true`, then use the refreshed `bToken`/`rcUniqueKey`/price from the result to call `Book`.

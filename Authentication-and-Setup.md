@@ -1,5 +1,3 @@
-# Authentication & Setup
-
 Start with [`GetAPIBearer`](GetAPIBearer) to exchange your Basic Auth credentials for a Bearer JWT — every other endpoint in this API requires that token.
 
 ## Required headers on every request

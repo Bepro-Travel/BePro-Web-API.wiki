@@ -1,5 +1,3 @@
-# GetAPIBearer
-
 `GET backend/Account/GetAPIBearer`
 
 Exchanges your Basic Auth credentials for a Bearer JWT. This is the only endpoint that does **not** require a prior Bearer token — it is explicitly anonymous (`[AllowAnonymous]`), and CORS-open.

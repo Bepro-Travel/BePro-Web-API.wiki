@@ -1,5 +1,3 @@
-# BeginOneHotelSearch
-
 `POST backend/Hotels/BeginOneHotelSearch`
 
 Prices and availability shown during search can change by the time a guest is ready to book. Before calling [`Book`](Book), it is **strongly recommended** to re-check the chosen room live with the supplier using this endpoint (and [`GetOneHotelSearchData`](GetOneHotelSearchData)) — the same pattern as the initial search (an async "begin" call, then poll for results).
