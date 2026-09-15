@@ -17,17 +17,17 @@ All routes below are relative to `BASE_URL` and live under `/backend/...` (e.g. 
 
 | Step | Endpoint | Method | Purpose |
 |---|---|---|---|
-| 1 | [`Account/GetAPIBearer`](GetAPIBearer) | GET | Exchange Basic Auth for a Bearer JWT |
-| 2 | [`Utils/GetGooglePrediction`](GetGooglePrediction) | POST | Free-text destination autocomplete |
-| 3 | [`Utils/GetGooglePredictionDetails`](GetGooglePredictionDetails) | POST | Resolve a place to city/country/lat/lon |
-| 4 | [`Hotels/BeginHotelSearch`](BeginHotelSearch) | POST | Start an async hotel search |
-| 5 | [`Hotels/GetHotels`](GetHotels) | POST | Poll for hotel results |
-| 6 | [`Hotels/HotelInfo`](HotelInfo) | POST | Get full hotel/room details |
-| 7 | [`Hotels/ChargeConditions`](ChargeConditions) | POST | Get cancellation policy for room(s) |
-| 8 | [`Hotels/BeginOneHotelSearch`](BeginOneHotelSearch) | POST | Live re-check a room before booking |
-| 9 | [`Hotels/GetOneHotelSearchData`](GetOneHotelSearchData) | POST | Poll the live re-check |
-| 10 | [`Hotels/Book`](Book) | POST | Create a held (unpaid) booking |
-| 11 | [`Hotels/BookComplete`](BookComplete) | POST | Confirm the booking with guest details and payment |
+| 1 | [`GetAPIBearer`](GetAPIBearer) | GET | Exchange Basic Auth for a Bearer JWT |
+| 2 | [`GetGooglePrediction`](GetGooglePrediction) | POST | Free-text destination autocomplete |
+| 3 | [`GetGooglePredictionDetails`](GetGooglePredictionDetails) | POST | Resolve a place to city/country/lat/lon |
+| 4 | [`BeginHotelSearch`](BeginHotelSearch) | POST | Start an async hotel search |
+| 5 | [`GetHotels`](GetHotels) | POST | Poll for hotel results |
+| 6 | [`HotelInfo`](HotelInfo) | POST | Get full hotel/room details |
+| 7 | [`ChargeConditions`](ChargeConditions) | POST | Get cancellation policy for room(s) |
+| 8 | [`BeginOneHotelSearch`](BeginOneHotelSearch) | POST | Live re-check a room before booking |
+| 9 | [`GetOneHotelSearchData`](GetOneHotelSearchData) | POST | Poll the live re-check |
+| 10 | [`Book`](Book) | POST | Create a held (unpaid) booking |
+| 11 | [`BookComplete`](BookComplete) | POST | Confirm the booking with guest details and payment |
 
 ## Pages in this wiki
 
