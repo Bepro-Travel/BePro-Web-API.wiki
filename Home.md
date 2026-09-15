@@ -23,9 +23,9 @@ All routes below are relative to `BASE_URL` and live under `/backend/...` (e.g. 
 | 4 | [`BeginHotelSearch`](BeginHotelSearch) | POST | Start an async hotel search |
 | 5 | [`GetHotels`](GetHotels) | POST | Poll for hotel results |
 | 6 | [`HotelInfo`](HotelInfo) | POST | Get full hotel/room details |
-| 7 | [`ChargeConditions`](ChargeConditions) | POST | Get cancellation policy for room(s) |
-| 8 | [`BeginOneHotelSearch`](BeginOneHotelSearch) | POST | Live re-check a room before booking |
-| 9 | [`GetOneHotelSearchData`](GetOneHotelSearchData) | POST | Poll the live re-check |
+| 7 | [`BeginOneHotelSearch`](BeginOneHotelSearch) | POST | Live re-check a room before booking |
+| 8 | [`GetOneHotelSearchData`](GetOneHotelSearchData) | POST | Poll the live re-check |
+| 9 | [`ChargeConditions`](ChargeConditions) | POST | Get cancellation policy for room(s) |
 | 10 | [`Book`](Book) | POST | Create a held (unpaid) booking |
 | 11 | [`BookComplete`](BookComplete) | POST | Confirm the booking with guest details and payment |
 
