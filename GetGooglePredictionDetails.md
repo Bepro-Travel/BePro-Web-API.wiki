@@ -21,10 +21,7 @@ This endpoint is rate-limited — see [Conventions & Error Handling](Conventions
 
 ```json
 {
-  "city": "<city from address_components>",
-  "id": "<countryCode from address_components>",
-  "lat": "<latitude>",
-  "lon": "<longitude>"
+{"placeId":"ChIJAVkDPzdOqEcRcDteW0YgIQQ"}
 }
 ```
 
