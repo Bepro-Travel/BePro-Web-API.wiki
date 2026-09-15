@@ -17,28 +17,7 @@ All routes below are relative to `BASE_URL` and live under `/backend/...` (e.g. 
 
 Every call below sends `Authorization: Bearer <token>`, obtained once from step 1.
 
-```mermaid
-flowchart TD
-    A["1. GetAPIBearer\nBasic Auth -> JWT Bearer token"]
-    B["2. GetGooglePrediction\nfree-text destination -> place candidates"]
-    C["3. GetGooglePredictionDetails\nplace_id -> city / country / lat / lon"]
-    D["4. BeginHotelSearch\ndestination, dates, occupancy, filters\n-> SearchToken + SysToken"]
-    E["5. GetHotels\npoll with SearchToken + SysToken\n-> newly arrived hotels"]
-    E2{"PoolingFinished?"}
-    F["6. HotelInfo (optional)\nhotel + room details"]
-    G["7. ChargeConditions (optional)\ncancellation policy"]
-    H["8. BeginOneHotelSearch\nre-check chosen room live\n-> secondary SearchToken"]
-    I["9. GetOneHotelSearchData\npoll with secondary SearchToken\n-> refreshed room / price"]
-    I2{"PoolingFinished?"}
-    J["10. Book\nhotelUkey, searchToken, roomId\n-> OrderId (held booking)"]
-    K["11. BookComplete\nOrderId, guest Paxes, payment choice\n-> BookingSuccess / PaymentUrl"]
-
-    A --> B --> C --> D --> E --> E2
-    E2 -- "No, wait 1-2s" --> E
-    E2 -- "Yes" --> F --> G --> H --> I --> I2
-    I2 -- "No, wait 1-2s" --> I
-    I2 -- "Yes" --> J --> K
-```
+The order is: `GetAPIBearer` → `GetGooglePrediction` → `GetGooglePredictionDetails` → `BeginHotelSearch` → `GetHotels` (poll until finished) → `HotelInfo` (optional) → `ChargeConditions` (optional) → `BeginOneHotelSearch` → `GetOneHotelSearchData` (poll until finished) → `Book` → `BookComplete`.
 
 This is also the exact order documented in the backend's own Swagger description: *"Call GetAPIBearer first to obtain a Bearer token, then follow the hotel search flow in order: BeginHotelSearch -> GetHotels -> HotelInfo -> ChargeConditions -> BeginOneHotelSearch -> GetOneHotelSearchData -> Book -> BookComplete."*
 
