@@ -4,7 +4,7 @@ A ready-to-import collection is attached to this wiki.
 
 (Packaged as a `.zip` so the browser downloads it directly instead of opening the raw JSON in a new tab — unzip it before importing into Postman. The raw file is also available directly: [ClientAPI.postman_collection.json](ClientAPI.postman_collection.json).)
 
-Runs the full flow described in [Home](Hotel-Search-&-Booking-API-step‐by‐step-guide) — steps 1–10 (everything up to, but not including, `BookComplete`, which is left for you to call deliberately once you've reviewed [BookComplete](BookComplete)). It creates a **held, unpaid** booking and captures its `orderId`, without ever calling `BookComplete` automatically.
+Runs the full flow described in [Home](Home) — steps 1–10 (everything up to, but not including, `BookComplete`, which is left for you to call deliberately once you've reviewed [BookComplete](BookComplete)). It creates a **held, unpaid** booking and captures its `orderId`, without ever calling `BookComplete` automatically.
 
 ## Prerequisites
 
@@ -27,4 +27,4 @@ The collection's own description (visible in Postman) repeats this same walkthro
 
 ## Full API documentation
 
-See the rest of this wiki, starting from [Home](Hotel-Search-&-Booking-API-step‐by‐step-guide), for the full endpoint reference, request/response shapes, and conventions.
+See the rest of this wiki, starting from [Home](Home), for the full endpoint reference, request/response shapes, and conventions.
