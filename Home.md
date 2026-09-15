@@ -28,3 +28,11 @@ All routes below are relative to `BASE_URL` and live under `/backend/...` (e.g. 
 | 9 | [`GetOneHotelSearchData`](GetOneHotelSearchData) | POST | Poll the live re-check |
 | 10 | [`Book`](Book) | POST | Create a held (unpaid) booking |
 | 11 | [`BookComplete`](BookComplete) | POST | Confirm the booking with guest details and payment |
+
+## Example Projects
+
+Runnable examples of the full flow above (steps 1–10), one per language:
+
+- [Python](https://github.com/Bepro-Travel/BePro-Web-API-Python-Example)
+- [cURL](https://github.com/Bepro-Travel/BePro-Web-API-Curl-Example)
+- [C#](https://github.com/Bepro-Travel/BePro-Web-API-CSharp-Example)
