@@ -1,6 +1,6 @@
 # Code Examples
 
-Runnable examples of the full flow described in [Home](Home) — steps 1–10 (everything up to, but not including, `BookComplete`, which is left for you to call deliberately once you've reviewed [Booking](Booking)). Four flavors are provided:
+Runnable examples of the full flow described in [Home](Home) — steps 1–10 (everything up to, but not including, `BookComplete`, which is left for you to call deliberately once you've reviewed [BookComplete](BookComplete)). Four flavors are provided:
 
 - [Python](#python)
 - [curl](#curl)
@@ -14,7 +14,7 @@ All four use the same configuration and stop at the same point: they create a **
 | Setting | Meaning |
 |---|---|
 | `BASE_URL` | Base URL of the API for your account, e.g. `https://your_company.beprotravel.com` (no trailing slash) |
-| `CLIENT_USER` / `CLIENT_PASS` | Basic Auth credentials for [`GetAPIBearer`](Authentication-and-Setup), issued to you separately |
+| `CLIENT_USER` / `CLIENT_PASS` | Basic Auth credentials for [`GetAPIBearer`](GetAPIBearer), issued to you separately |
 | User-Agent | Must look like a real browser (see [Authentication & Setup](Authentication-and-Setup)) |
 
 Never hard-code these three values into source you commit anywhere — pass them as environment variables / Postman variables, as shown below.
@@ -261,7 +261,7 @@ A ready-to-import collection is attached to this wiki: **[ClientAPI.postman_coll
 1. Postman → **Import** → select the file (or paste its raw URL).
 2. Open the collection → **Variables** tab → fill in `baseUrl`, `clientBasicUser`, `clientBasicPass`. Leave everything else blank — it's captured automatically.
 3. Run requests **top to bottom**, in the numbered order (1. GetAPIBearer → … → 10. Book). Each request's *Tests* script captures the tokens/ids it returns (`bearerToken`, `searchToken`, `sysToken`, `oneHotelSearchToken`, `orderId`, …) into the collection's variables automatically, so the next request in the list already has what it needs.
-4. Four fields must be copied in **by hand** after step 5 (GetHotels), since picking a hotel/room is a business decision the collection can't automate: `hotelUkey`, `roomBToken`, `roomId`, `hotelItemCode` — see the "picking a hotel" note on [Hotel Search](Hotel-Search).
+4. Four fields must be copied in **by hand** after step 5 (GetHotels), since picking a hotel/room is a business decision the collection can't automate: `hotelUkey`, `roomBToken`, `roomId`, `hotelItemCode` — see [GetHotels](GetHotels).
 5. Request **11. BookComplete** is included but should only be run deliberately — it confirms a real, chargeable booking. Fill in real guest `paxes` details first.
 
 The collection's own description (visible in Postman) repeats this same walkthrough.
@@ -450,5 +450,5 @@ Console.WriteLine($"Held OrderId: {bookJson["orderId"]}  totalPrice={bookJson["t
 ### Notes for the C# example
 
 - Targets **.NET 6+** (top-level statements, `System.Text.Json.Nodes`). For .NET Framework/older SDKs, swap in `Newtonsoft.Json.Linq.JObject` and `System.Net.Http.HttpClient` equivalents.
-- `HotelInfo` and `Book` are `POST` with query-string parameters and **no body** — passed here as part of the URL, matching the raw HTTP contract (see [Hotel Details](Hotel-Details) and [Booking](Booking)).
+- `HotelInfo` and `Book` are `POST` with query-string parameters and **no body** — passed here as part of the URL, matching the raw HTTP contract (see [HotelInfo](HotelInfo) and [Book](Book)).
 - Add your own retry/backoff and `sessionExpired` handling per [Conventions & Error Handling](Conventions-and-Error-Handling) before using this in production.

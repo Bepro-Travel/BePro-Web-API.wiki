@@ -20,7 +20,7 @@ Several endpoints (`GetHotels`, `HotelInfo`, `ChargeConditions`, `BeginOneHotelS
 - The search is older than the server-side session timeout.
 - The token was mistyped or belongs to a different flow (e.g. sending the original `BeginHotelSearch` token where a `BeginOneHotelSearch` secondary token is expected, or vice versa).
 
-When `sessionExpired` is `true`, the rest of the response is not populated — restart the flow from [`BeginHotelSearch`](Hotel-Search).
+When `sessionExpired` is `true`, the rest of the response is not populated — restart the flow from [`BeginHotelSearch`](BeginHotelSearch).
 
 ## Polling endpoints
 
@@ -46,8 +46,8 @@ If a request fails model validation (e.g. a required field is missing or malform
 
 Several steps in the flow depend on short-lived server-side state:
 
-- The booking created by [`Book`](Booking) has a **limited server-side lifetime** — don't delay significantly before calling `BookComplete`, or you'll get an error like `"Search result is out of date. Please search again"`.
-- The live re-check started by [`BeginOneHotelSearch`](Live-Room-Recheck) times out after roughly **180 seconds** if suppliers haven't all responded — `poolingFinished` becomes `true` regardless once that timeout is hit.
+- The booking created by [`Book`](Book) has a **limited server-side lifetime** — don't delay significantly before calling `BookComplete`, or you'll get an error like `"Search result is out of date. Please search again"`.
+- The live re-check started by [`BeginOneHotelSearch`](BeginOneHotelSearch) times out after roughly **180 seconds** if suppliers haven't all responded — `poolingFinished` becomes `true` regardless once that timeout is hit.
 
 ## Language and localization
 

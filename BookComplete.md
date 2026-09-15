@@ -1,48 +1,4 @@
-# Booking
-
-Booking is a two-step process: [`Book`](#book) creates a **held, unpaid** booking and returns an `orderId`; [`BookComplete`](#bookcomplete) confirms it with guest details and a payment choice.
-
-## Book
-
-`POST backend/Hotels/Book`
-
-> Step 8: creates a priced, held (not yet confirmed) booking for one room and returns an `OrderId`. Send that `OrderId` (with guest details) to `BookComplete` to finalize it.
-
-Parameters are sent as individual values rather than a JSON body (still via `POST`).
-
-### Parameters
-
-| Field | Type | Required | Notes |
-|---|---|---|---|
-| `hotelUkey` | string | yes | Hotel's `htuKey`. From `GetHotels`/`HotelInfo` normally, or from `GetOneHotelSearchData` when `afterOneHotelSearch=true`. |
-| `searchToken` | string | yes | `SearchToken` from `BeginHotelSearch`, or the **secondary** token from `BeginOneHotelSearch` when `afterOneHotelSearch=true`. |
-| `roomId` | string | yes | Room's `rcUniqueKey` (despite the name, this is not the `bToken`) — from the same source as `hotelUkey`. |
-| `language` | string | no | Language for the booking confirmation. Default `He`. |
-| `afterOneHotelSearch` | bool | no | Set `true` to book the room that was just re-checked via [`BeginOneHotelSearch`/`GetOneHotelSearchData`](Live-Room-Recheck) (**recommended**), rather than the original search result directly. |
-
-> **Recommended**: always go through [Live Room Re-check](Live-Room-Recheck) first and call `Book` with `afterOneHotelSearch: true`, using the secondary token and the refreshed room. Booking directly off the original search result (without re-checking) is supported but risks stale price/availability.
-
-### Response — `HotelBookingModel`
-
-| Field | Type | Notes |
-|---|---|---|
-| `hasErrors` / `errorMessage` | | see [Conventions](Conventions-and-Error-Handling) |
-| `sessionExpired` | bool | See notes below. |
-| `orderId` | int | **Pass this into `BookComplete`.** |
-| `hotel`, `roomClass` | object | Snapshot of the priced hotel/room — see [Data Models](Data-Models#hotel). |
-| `cancellationPolicy` | object | `{ date, desc, error, isPriceChange, currency, oldPrice, newPrice, infoGrossRateCurrency, infoGrossRate }`. If `isPriceChange` is `true`, the price shown to the guest differs from what was originally searched — surface this before letting the guest continue (see `confirmPriceChange` in `BookComplete` below). |
-| `paxes` | array | Placeholder guest list — you'll fill this in for `BookComplete`. |
-| `currency`, `totalPrice` | | Held price for the room. |
-| `credit2000PaymentInfo` | object | Available installment-plan options, when the account's active payment system is Credit2000 — see [Data Models](Data-Models#payment-settings). Pass the option the guest picks back into `BookComplete.paymentSettings`. |
-| `revolut`, `revolutPrice*` | | Only populated when the account's active payment system is Revolut. |
-| `oneHotelSearchFailed` | bool | If set, the live re-check invalidated this room (e.g. sold out between re-check and booking) — show a specific "no longer available" message rather than a generic error, and send the guest back to search. |
-
-### Notes
-
-- If the referenced session/re-check token can't be resolved, `sessionExpired: true` is returned.
-- The held price/booking has a **limited server-side lifetime** — proceed to `BookComplete` promptly; don't let the guest sit on a review page indefinitely before confirming (see [Conventions](Conventions-and-Error-Handling#time-limited-state-between-steps)).
-
-## BookComplete
+# BookComplete
 
 `POST backend/Hotels/BookComplete`
 
@@ -101,7 +57,7 @@ If `creditCard: false`, the booking is considered complete immediately in the `B
 ### Notes
 
 - `orderId == 0` or a missing `orderId` is rejected outright.
-- If the priced booking from `Book` has expired server-side (too much time elapsed), you'll get `errorMessage: "Search result is out of date. Please search again"` — restart from [`BeginHotelSearch`](Hotel-Search).
+- If the priced booking from `Book` has expired server-side (too much time elapsed), you'll get `errorMessage: "Search result is out of date. Please search again"` — restart from [`BeginHotelSearch`](BeginHotelSearch).
 - Avoid calling `BookComplete` twice for the same `orderId` (e.g. on a client-side retry after a slow response) without checking `bookBlocked` first — the server does guard against it, but design your retry logic to check status rather than blindly resubmit.
 
 ## Related endpoint (not in the versioned `client` group)

@@ -7,14 +7,19 @@
 - [Conventions & Error Handling](Conventions-and-Error-Handling)
 
 **Search Flow**
-- [Destination Search](Destination-Search)
-- [Hotel Search](Hotel-Search)
-- [Hotel Details](Hotel-Details)
-- [Cancellation Policy](Cancellation-Policy)
+- [GetAPIBearer](GetAPIBearer)
+- [GetGooglePrediction](GetGooglePrediction)
+- [GetGooglePredictionDetails](GetGooglePredictionDetails)
+- [BeginHotelSearch](BeginHotelSearch)
+- [GetHotels](GetHotels)
+- [HotelInfo](HotelInfo)
+- [ChargeConditions](ChargeConditions)
 
 **Booking Flow**
-- [Live Room Re-check](Live-Room-Recheck)
-- [Booking](Booking)
+- [BeginOneHotelSearch](BeginOneHotelSearch)
+- [GetOneHotelSearchData](GetOneHotelSearchData)
+- [Book](Book)
+- [BookComplete](BookComplete)
 
 **Reference**
 - [Data Models](Data-Models)

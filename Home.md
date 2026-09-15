@@ -17,29 +17,25 @@ All routes below are relative to `BASE_URL` and live under `/backend/...` (e.g. 
 
 | Step | Endpoint | Method | Purpose |
 |---|---|---|---|
-| 1 | [`Account/GetAPIBearer`](Authentication-and-Setup#step-1--getapibearer) | GET | Exchange Basic Auth for a Bearer JWT |
-| 2 | [`Utils/GetGooglePrediction`](Destination-Search#getgoogleprediction) | POST | Free-text destination autocomplete |
-| 3 | [`Utils/GetGooglePredictionDetails`](Destination-Search#getgooglepredictiondetails) | POST | Resolve a place to city/country/lat/lon |
-| 4 | [`Hotels/BeginHotelSearch`](Hotel-Search#beginhotelsearch) | POST | Start an async hotel search |
-| 5 | [`Hotels/GetHotels`](Hotel-Search#gethotels) | POST | Poll for hotel results |
-| 6 | [`Hotels/HotelInfo`](Hotel-Details) | POST | Get full hotel/room details |
-| 7 | [`Hotels/ChargeConditions`](Cancellation-Policy) | POST | Get cancellation policy for room(s) |
-| 8 | [`Hotels/BeginOneHotelSearch`](Live-Room-Recheck#beginonehotelsearch) | POST | Live re-check a room before booking |
-| 9 | [`Hotels/GetOneHotelSearchData`](Live-Room-Recheck#getonehotelsearchdata) | POST | Poll the live re-check |
-| 10 | [`Hotels/Book`](Booking#book) | POST | Create a held (unpaid) booking |
-| 11 | [`Hotels/BookComplete`](Booking#bookcomplete) | POST | Confirm the booking with guest details and payment |
+| 1 | [`Account/GetAPIBearer`](GetAPIBearer) | GET | Exchange Basic Auth for a Bearer JWT |
+| 2 | [`Utils/GetGooglePrediction`](GetGooglePrediction) | POST | Free-text destination autocomplete |
+| 3 | [`Utils/GetGooglePredictionDetails`](GetGooglePredictionDetails) | POST | Resolve a place to city/country/lat/lon |
+| 4 | [`Hotels/BeginHotelSearch`](BeginHotelSearch) | POST | Start an async hotel search |
+| 5 | [`Hotels/GetHotels`](GetHotels) | POST | Poll for hotel results |
+| 6 | [`Hotels/HotelInfo`](HotelInfo) | POST | Get full hotel/room details |
+| 7 | [`Hotels/ChargeConditions`](ChargeConditions) | POST | Get cancellation policy for room(s) |
+| 8 | [`Hotels/BeginOneHotelSearch`](BeginOneHotelSearch) | POST | Live re-check a room before booking |
+| 9 | [`Hotels/GetOneHotelSearchData`](GetOneHotelSearchData) | POST | Poll the live re-check |
+| 10 | [`Hotels/Book`](Book) | POST | Create a held (unpaid) booking |
+| 11 | [`Hotels/BookComplete`](BookComplete) | POST | Confirm the booking with guest details and payment |
 
 ## Pages in this wiki
 
+Each endpoint has its own page — see the [Execution Flow](#execution-flow) table above for links. General/reference pages:
+
 | Page | Covers |
 |---|---|
-| [Authentication & Setup](Authentication-and-Setup) | Getting a Bearer token, headers, Swagger links |
+| [Authentication & Setup](Authentication-and-Setup) | Required headers, Swagger links (obtaining a token itself is on [GetAPIBearer](GetAPIBearer)) |
 | [Conventions & Error Handling](Conventions-and-Error-Handling) | Response envelope, `HasErrors`, `SessionExpired`, rate limiting |
-| [Destination Search](Destination-Search) | `GetGooglePrediction`, `GetGooglePredictionDetails` |
-| [Hotel Search](Hotel-Search) | `BeginHotelSearch`, `GetHotels`, the room-occupancy string format |
-| [Hotel Details](Hotel-Details) | `HotelInfo` |
-| [Cancellation Policy](Cancellation-Policy) | `ChargeConditions` |
-| [Live Room Re-check](Live-Room-Recheck) | `BeginOneHotelSearch`, `GetOneHotelSearchData` |
-| [Booking](Booking) | `Book`, `BookComplete`, payment redirect flow |
 | [Data Models](Data-Models) | Shared types referenced from multiple endpoints (`Hotel`, `RoomClass`, `Price`, guest/pax model, payment settings) |
 | [Code Examples](Code-Examples) | Full runnable examples of this flow in Python, curl, Postman and .NET/C# |

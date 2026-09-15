@@ -1,0 +1,23 @@
+# GetAPIBearer
+
+`GET backend/Account/GetAPIBearer`
+
+Exchanges your Basic Auth credentials for a Bearer JWT. This is the only endpoint that does **not** require a prior Bearer token — it is explicitly anonymous (`[AllowAnonymous]`), and CORS-open.
+
+**How to call it**: send an HTTP `Authorization: Basic <base64(CLIENT_USER:CLIENT_PASS)>` header. Do **not** send a Bearer token on this call.
+
+> The `user`/`password` query-string parameters that appear on this endpoint in Swagger are not actually used for authentication — the real check is the `Authorization: Basic ...` header, validated against a single shared credential pair configured for your account. Send the header; the query parameters can be left as-is or omitted.
+
+**Response**: the JWT as a **plain string** (not wrapped in JSON), e.g.:
+```
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+```
+Take this value and send `Authorization: Bearer <value>` on every other call.
+
+**Failure**: if the Basic Auth credentials are missing or invalid, the response is HTTP `401` with an empty body and a `WWW-Authenticate: Basic` header.
+
+**Token lifetime**: the token represents a fixed technical account configured for your integration (not a per-end-user login) and is long-lived. Request a new one only when a call starts returning `401`, not before every request — there is no need to re-authenticate per search.
+
+See [Authentication & Setup](Authentication-and-Setup) for the headers required on every other call.
+
+Continue with [`GetGooglePrediction`](GetGooglePrediction) to resolve a free-text destination, or skip straight to [`BeginHotelSearch`](BeginHotelSearch) if you already have `city`/`id`/`lat`/`lon` for the destination.

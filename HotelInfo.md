@@ -1,4 +1,4 @@
-# Hotel Details
+# HotelInfo
 
 `POST backend/Hotels/HotelInfo`
 
@@ -33,7 +33,7 @@ Unlike most other endpoints, the parameters are sent as individual values rather
 | `addressInfo` | object | Structured address (city/country/zip/phone/email). |
 | `consumerRating`, `numberOfReviews`, `stars`, `recommended` | number/bool | Review/rating summary. |
 | `shortDescription`, `description` | string | Free-text hotel description. |
-| `cancellationPolicy` | string | Plain-text cancellation summary (for the room-specific fee schedule, use [`ChargeConditions`](Cancellation-Policy) instead). |
+| `cancellationPolicy` | string | Plain-text cancellation summary (for the room-specific fee schedule, use [`ChargeConditions`](ChargeConditions) instead). |
 | `feesDescription` | string | Free-text mandatory-fees description (e.g. resort/city fees). |
 | `roomInfo`, `areaInfo`, `travelInfo` | string | Free-text supplementary content. |
 | `checkIn`, `checkOut` | string | Check-in/check-out policy text. |
@@ -49,6 +49,6 @@ Unlike most other endpoints, the parameters are sent as individual values rather
   - `true`: looks up hotel info directly using the secondary token — no session/expiry check.
   - `false`/omitted (default): first validates the `searchToken` against the original search session; if it's not found, `sessionExpired: true` is returned and nothing else is populated.
 - If the hotel/room can't be found, `hasErrors: true`, `errorMessage: "HotelDetails is empty"`.
-- Typical usage: call once when the user opens a hotel's details page (using the hotel from `GetHotels`), and again per room the user expands/selects (with `afterOneHotelSearch: true` once you have a re-check token from [`BeginOneHotelSearch`](Live-Room-Recheck)) to get that room's specific amenity list.
+- Typical usage: call once when the user opens a hotel's details page (using the hotel from `GetHotels`), and again per room the user expands/selects (with `afterOneHotelSearch: true` once you have a re-check token from [`BeginOneHotelSearch`](BeginOneHotelSearch)) to get that room's specific amenity list.
 
-Continue to [Cancellation Policy](Cancellation-Policy) to show refund terms, or [Live Room Re-check](Live-Room-Recheck) once the guest has picked a room to book.
+Continue to [ChargeConditions](ChargeConditions) to show refund terms, or [BeginOneHotelSearch](BeginOneHotelSearch) once the guest has picked a room to book.

@@ -16,7 +16,7 @@ Returned inside `GetHotels`, `HotelInfo`, `GetOneHotelSearchData` and `Book`/`Bo
 | `freeCxl` | `true` if this hotel has at least one room with free cancellation. |
 | `info` | `{ picture, cityName, description, remarks, facility text fields }` — summary content for list display. |
 | `position` | `{ latitude, longitude, pip, distance, distanceText }` — map position + distance from the search center. |
-| `item` | `{ sysSupp, sysSuppCode, code, bpId, name, numberOfReviews, star, consumerRating, type }` — `code` here is the `hotelItemCode` needed by [`BeginOneHotelSearch`](Live-Room-Recheck). |
+| `item` | `{ sysSupp, sysSuppCode, code, bpId, name, numberOfReviews, star, consumerRating, type }` — `code` here is the `hotelItemCode` needed by [`BeginOneHotelSearch`](BeginOneHotelSearch). |
 | `addressInfo` | `{ email, address, city, country, zip, phone }`. |
 | `images` | Array of `{ desc, imageLink }`. |
 | `roomClasses` | Array of `RoomClass` — see below. |
@@ -27,7 +27,7 @@ Returned inside `GetHotels`, `HotelInfo`, `GetOneHotelSearchData` and `Book`/`Bo
 | Field | Notes |
 |---|---|
 | `bToken` | Room token — needed by `HotelInfo`, `ChargeConditions`, `BeginOneHotelSearch`. |
-| `rcUniqueKey` | Needed as `roomId` for [`Book`](Booking). |
+| `rcUniqueKey` | Needed as `roomId` for [`Book`](Book). |
 | `checkIn`, `checkOut`, `nights` | |
 | `price` | `{ currency, currencySymbol, value, priceAvg, originalValue, originalCurrency, ... }` — the room's price. |
 | `cxl` | `{ limitDate }` — cancel-by date. |
@@ -69,7 +69,7 @@ Returned in `Book.credit2000PaymentInfo`; echoed back in `BookComplete.paymentSe
 
 ## Cancellation policy (as returned by `Book`/`BookComplete`)
 
-Distinct from the richer schedule returned by [`ChargeConditions`](Cancellation-Policy) — this is a lighter summary attached to the priced booking itself.
+Distinct from the richer schedule returned by [`ChargeConditions`](ChargeConditions) — this is a lighter summary attached to the priced booking itself.
 
 | Field | Notes |
 |---|---|
@@ -81,7 +81,7 @@ Distinct from the richer schedule returned by [`ChargeConditions`](Cancellation-
 
 ## Cancellation policy (as returned by `ChargeConditions`)
 
-See [Cancellation Policy](Cancellation-Policy) for the endpoint itself.
+See [ChargeConditions](ChargeConditions) for the endpoint itself.
 
 | Field | Notes |
 |---|---|
