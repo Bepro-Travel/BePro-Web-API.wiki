@@ -1,6 +1,8 @@
 # Postman
 
-A ready-to-import collection is attached to this wiki: **[ClientAPI.postman_collection.json](ClientAPI.postman_collection.json)**.
+A ready-to-import collection is attached to this wiki.
+
+[![Download Postman Collection](https://img.shields.io/badge/Download-Postman_Collection-FF6C37?style=for-the-badge&logo=postman&logoColor=white)](ClientAPI.postman_collection.json)
 
 Runs the full flow described in [Home](Home) — steps 1–10 (everything up to, but not including, `BookComplete`, which is left for you to call deliberately once you've reviewed [BookComplete](BookComplete)). It creates a **held, unpaid** booking and captures its `orderId`, without ever calling `BookComplete` automatically.
 
