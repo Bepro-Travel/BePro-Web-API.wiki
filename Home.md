@@ -13,14 +13,6 @@ This wiki documents the **Client API** — the public HTTP API used to search ho
 
 All routes below are relative to `BASE_URL` and live under `/backend/...` (e.g. `POST {BASE_URL}/backend/Hotels/BeginHotelSearch`).
 
-## The end-to-end flow
-
-Every call below sends `Authorization: Bearer <token>`, obtained once from step 1.
-
-The order is: `GetAPIBearer` → `GetGooglePrediction` → `GetGooglePredictionDetails` → `BeginHotelSearch` → `GetHotels` (poll until finished) → `HotelInfo` (optional) → `ChargeConditions` (optional) → `BeginOneHotelSearch` → `GetOneHotelSearchData` (poll until finished) → `Book` → `BookComplete`.
-
-This is also the exact order documented in the backend's own Swagger description: *"Call GetAPIBearer first to obtain a Bearer token, then follow the hotel search flow in order: BeginHotelSearch -> GetHotels -> HotelInfo -> ChargeConditions -> BeginOneHotelSearch -> GetOneHotelSearchData -> Book -> BookComplete."*
-
 ## Pages in this wiki
 
 | Page | Covers |
