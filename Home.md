@@ -13,6 +13,22 @@ This wiki documents the **Client API** — the public HTTP API used to search ho
 
 All routes below are relative to `BASE_URL` and live under `/backend/...` (e.g. `POST {BASE_URL}/backend/Hotels/BeginHotelSearch`).
 
+## Execution Flow
+
+| Step | Endpoint | Method | Purpose |
+|---|---|---|---|
+| 1 | [`Account/GetAPIBearer`](Authentication-and-Setup#step-1--getapibearer) | GET | Exchange Basic Auth for a Bearer JWT |
+| 2 | [`Utils/GetGooglePrediction`](Destination-Search#getgoogleprediction) | POST | Free-text destination autocomplete |
+| 3 | [`Utils/GetGooglePredictionDetails`](Destination-Search#getgooglepredictiondetails) | POST | Resolve a place to city/country/lat/lon |
+| 4 | [`Hotels/BeginHotelSearch`](Hotel-Search#beginhotelsearch) | POST | Start an async hotel search |
+| 5 | [`Hotels/GetHotels`](Hotel-Search#gethotels) | POST | Poll for hotel results |
+| 6 | [`Hotels/HotelInfo`](Hotel-Details) | POST | Get full hotel/room details |
+| 7 | [`Hotels/ChargeConditions`](Cancellation-Policy) | POST | Get cancellation policy for room(s) |
+| 8 | [`Hotels/BeginOneHotelSearch`](Live-Room-Recheck#beginonehotelsearch) | POST | Live re-check a room before booking |
+| 9 | [`Hotels/GetOneHotelSearchData`](Live-Room-Recheck#getonehotelsearchdata) | POST | Poll the live re-check |
+| 10 | [`Hotels/Book`](Booking#book) | POST | Create a held (unpaid) booking |
+| 11 | [`Hotels/BookComplete`](Booking#bookcomplete) | POST | Confirm the booking with guest details and payment |
+
 ## Pages in this wiki
 
 | Page | Covers |
@@ -27,19 +43,3 @@ All routes below are relative to `BASE_URL` and live under `/backend/...` (e.g. 
 | [Booking](Booking) | `Book`, `BookComplete`, payment redirect flow |
 | [Data Models](Data-Models) | Shared types referenced from multiple endpoints (`Hotel`, `RoomClass`, `Price`, guest/pax model, payment settings) |
 | [Code Examples](Code-Examples) | Full runnable examples of this flow in Python, curl, Postman and .NET/C# |
-
-## Quick reference: all endpoints
-
-| Step | Endpoint | Method | Purpose |
-|---|---|---|---|
-| 1 | `Account/GetAPIBearer` | GET | Exchange Basic Auth for a Bearer JWT |
-| 2 | `Utils/GetGooglePrediction` | POST | Free-text destination autocomplete |
-| 3 | `Utils/GetGooglePredictionDetails` | POST | Resolve a place to city/country/lat/lon |
-| 4 | `Hotels/BeginHotelSearch` | POST | Start an async hotel search |
-| 5 | `Hotels/GetHotels` | POST | Poll for hotel results |
-| 6 | `Hotels/HotelInfo` | POST | Get full hotel/room details |
-| 7 | `Hotels/ChargeConditions` | POST | Get cancellation policy for room(s) |
-| 8 | `Hotels/BeginOneHotelSearch` | POST | Live re-check a room before booking |
-| 9 | `Hotels/GetOneHotelSearchData` | POST | Poll the live re-check |
-| 10 | `Hotels/Book` | POST | Create a held (unpaid) booking |
-| 11 | `Hotels/BookComplete` | POST | Confirm the booking with guest details and payment |
