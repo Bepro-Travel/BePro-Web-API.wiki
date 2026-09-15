@@ -1,5 +1,3 @@
-# Hotel Search & Booking API step-by-step guide
-
 This wiki documents the **Client API** — the public HTTP API used to search hotels, price rooms and create bookings. It is the same API surface used internally by the BePro B2B frontend and made available to external API partners.
 
 ## Environment / configuration
