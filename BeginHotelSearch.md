@@ -67,6 +67,8 @@ Every room is separated by `;`. Within a room, the first number is the adult cou
 }
 ``` 
 
+***
+
 **2 Adults 1 Child Example**
 ```json
 {
@@ -95,6 +97,8 @@ Every room is separated by `;`. Within a room, the first number is the adult cou
 }
 ```       
 
+***
+
 **2 Rooms 2 Adults 1 Infant Example**
 ```json
 {
@@ -122,5 +126,7 @@ Every room is separated by `;`. Within a room, the first number is the adult cou
     "errorMessage": null
 }
 ```  
+
+***
 
 Full response json with area polygon: [BeginHotelSearchFullResponse.json](https://github.com/user-attachments/files/32241619/BeginHotelSearchFullResponse.json)    
