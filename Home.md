@@ -6,7 +6,7 @@ This wiki documents the **Client API** — the public HTTP API used to search ho
 
 | Variable | Meaning |
 |---|---|
-| `BASE_URL` | Base URL of the API for your account, e.g. `https://your_company.beprotravel.com` |
+| `BASE_URL` | Base URL of the API for your account, e.g. `https://your_company.beprolink.com` |
 | `USER_AGENT` | Must look like a real browser User-Agent (to pass WAF protection), e.g. `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36` |
 | `CLIENT_USER` | Basic Auth username used to obtain a JWT Bearer token (issued to you separately) |
 | `CLIENT_PASS` | Basic Auth password used to obtain a JWT Bearer token (issued to you separately) |
