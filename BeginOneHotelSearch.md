@@ -19,6 +19,33 @@ Per item:
 | `hotelItemCode` | string | The hotel's item code (`hotel.item.code` from `GetHotels`). |
 | `multiRoomsBTokens` | array of string | For multi-room bookings: the room `bToken`s to combine with `roomBToken` (include `roomBToken` itself as the first entry). |
 
+**Request Example**
+```json
+{
+  "hotels": [
+    {
+      "multiRoomsBTokens": [
+        "‡2621‡US.New York‡miki‡CAT663100‡3349bc95‡IL‡US‡~~0"
+      ],
+      "roomBToken": "‡2621‡US.New York‡miki‡CAT663100‡3349bc95‡IL‡US‡~~0",
+      "hotelItemCode": "CAT663100"
+    }
+  ],
+  "searchToken": "af111a4d-62a3-4e28-b690-f1bbda12765d"
+}
+```
+
+**Response Example**
+```json
+{
+    "searchToken": "7441c5a3-02d6-4de6-ad96-158d7adc4497",
+    "sessionExpired": false,
+    "requestResponse": [],
+    "hasErrors": false,
+    "errorMessage": null
+}
+```
+
 ### Response
 
 | Field | Type | Notes |
