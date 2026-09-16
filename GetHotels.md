@@ -323,7 +323,8 @@
                 "distanceText": "the center"
             },
             "oneHotelSearchFailed": false
-     ],
+        }
+    ],
     "availableBoardTypes": [
         {
             "name": "Free self parking, Room Only",
