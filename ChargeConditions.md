@@ -19,6 +19,54 @@
 | `roomBTokenList` | array of string | One or more room `bToken` values (from `GetHotels`/`HotelInfo` results) to check. Send every room token in a multi-room booking. |
 | `language` | string | Language for the returned policy text, e.g. `"He"` or `"En"`. |
 
+**Response Example**
+```json
+{
+    "sessionExpired": false,
+    "cancellationPolicy": {
+        "cancellationLimitDate": "2026-09-10T09:06:32",
+        "infoGrossRate": 0,
+        "infoGrossRateCurrency": "",
+        "cancellationDesc": "Non Refundable.Non Refundable.",
+        "nameChangeAllow": {
+            "code": "",
+            "sysCode": 0,
+            "descLang": "",
+            "key": "",
+            "desc": ""
+        },
+        "changeAllow": {
+            "code": "",
+            "sysCode": 0,
+            "descLang": "",
+            "key": "",
+            "desc": ""
+        },
+        "amendmentLimitDate": "2024-04-21T09:07:42.0540822+00:00",
+        "nameChangeLimitDate": "2024-04-21T09:07:42.0540822+00:00",
+        "cancellationRemark": "",
+        "infoRate": "",
+        "termsFlag": false,
+        "termsNonRefundFlag": false,
+        "changeToYK": false,
+        "displayCriticalMessage": false,
+        "approveBeforeBook": false,
+        "displayTerms": false,
+        "bToken": null,
+        "tKey": null,
+        "termsAllowChangeNameConfidence": -1,
+        "termsAllowChangesFlag": false,
+        "termsAllowChangesConfidence": -1,
+        "termsAllowCancelFlag": false,
+        "termsAllowCancelDays": -1,
+        "termsAllowCancelConfidence": -1,
+        "hotelRooms": null
+    },
+    "hasErrors": false,
+    "errorMessage": null
+}
+```
+
 ## Response
 
 | Field | Type | Notes |
