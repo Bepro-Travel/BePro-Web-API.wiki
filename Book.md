@@ -6,6 +6,17 @@ Booking is a two-step process: `Book` creates a **held, unpaid** booking and ret
 
 Parameters are sent as individual values rather than a JSON body (still via `POST`).
 
+**Request Example**
+```json
+{
+  "hotelUkey": "f73c265c",
+  "searchToken": "25669de3-eb3b-4527-b87e-f642bffac703",
+  "roomId": "69680c5f",
+  "afterOneHotelSearch": true,
+  "language": "he"
+}
+```
+
 ### Parameters
 
 | Field | Type | Required | Notes |
