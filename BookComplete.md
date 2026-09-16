@@ -126,6 +126,7 @@ Field-by-field required/optional-ness for guests is **server-driven** per accoun
 
 Confirm the exact mandatory-field set for your account with your integration contact, and consider fetching/mirroring whatever equivalent configuration your account is given, rather than hard-coding a single set of "required" fields across all accounts.
 
+**Response Example**
 [BookCompleteFullResponse.json](https://github.com/user-attachments/files/32274460/BookCompleteFullResponse.json)
 
 ### Response — `BookCompleteResult`
