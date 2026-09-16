@@ -22,6 +22,19 @@
 | `hotels` | array of `Hotel` | **New hotels since your previous call** — accumulate these client-side. See [Data Models](Data-Models#hotel). |
 | `availableBoardTypes` | array | Board types (e.g. breakfast included) seen across results so far, `{ name, code }`. |
 
+**GetHotels Request Example**
+```json
+{
+"searchToken":"2d3a6474-26c0-4568-bd70-c7c87d2d6026",
+"sysToken":"138_Json_HTL-5718_102.138_4234"
+}
+```
+
+**GetHotels Response example**
+```json
+
+```
+
 ### Polling recommendations
 
 - Poll every **1–2 seconds** with the same `searchToken`/`sysToken` until `poolingFinished` is `true`.
