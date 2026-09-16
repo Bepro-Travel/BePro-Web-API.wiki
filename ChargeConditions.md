@@ -89,4 +89,4 @@
 - A room is generally considered **non-refundable right now** if `cancellationLimitDate` is on or before the current date/time — use this to flag "non-refundable" badges in your UI ahead of time (this same check is what powers the "free cancellation" filter after [`BeginHotelSearch`](BeginHotelSearch)).
 - Typical usage: call when the user opens a "cancellation policy" link/icon on a specific room, passing that room's `bToken` (or all room tokens in the room-class, for multi-room bookings).
 
-Continue to [BeginOneHotelSearch](BeginOneHotelSearch) once the guest is ready to book.
+Continue to [Book](Book) once the guest is ready to book.
