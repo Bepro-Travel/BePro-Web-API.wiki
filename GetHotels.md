@@ -19,8 +19,10 @@
 | `poolingFinished` | bool | While `false`, keep polling with the same tokens. |
 | `poolingCountAvailable` | int | Hint that more result pages are immediately available — see polling tip below. |
 | `remainingHotelsCount` | int | Hotels still expected but not yet arrived. |
-| `hotels` | array of `Hotel` | **New hotels since your previous call** — accumulate these client-side. See [Data Models](Data-Models#hotel). |
+| `hotels` | array of `Hotel` | **New hotels since your previous call** — accumulate these client-side. See [Data Models](Data-Models#hotel) and the detailed field tables below. |
 | `availableBoardTypes` | array | Board types (e.g. breakfast included) seen across results so far, `{ name, code }`. |
+| `maxFilterPrice` | array&lt;int&gt; | Intended as `[min, max]` room-price bounds for a price filter, but **not populated by the current implementation** — always `[]`. |
+| `searchLogs` | object | Per-search diagnostic stat dictionary (server-internal), only filled in once `poolingFinished` becomes `true`. Debug use only, not meant for the UI. |
 
 **GetHotels Request Example**
 ```json
@@ -345,6 +347,135 @@
     "remainingHotelsCount": 0
 }
 ```
+
+### Hotel fields (in `hotels[]`)
+
+Each entry in `hotels[]` is a `HotelCommon` object (same shape referenced from [Data Models → Hotel](Data-Models#hotel)). Full field-by-field reference for the raw payload:
+
+| Field | Type | Notes |
+|---|---|---|
+| `priority` | object | Ranking metadata copied as-is from the supplier/search engine — see [`priority`](#priority) below. |
+| `hotFacilities` | array&lt;string&gt; | Ordered list of "hot"/highlighted facility codes, derived from `info.hotelAttributes` and ordered per the master facility list. Drives the facility icon row on the hotel card. |
+| `info` | object | Free-text description/facility fields for list display — see [`info`](#info) below. |
+| `location` | string \| null | Free-text location label from the supplier. |
+| `proposalPrice` | number | Agent-set proposal price override, used by proposal/quote flows elsewhere. **Always `0` from `GetHotels`.** |
+| `proposalComment` | string \| null | Agent's free-text comment on a proposal. **Always `null` from `GetHotels`.** |
+| `selectedRoomToken` | string | Pre-selected room's `bToken`, used by dynamic-package flows. **Always `""` from `GetHotels`.** |
+| `rating` | number | Supplier star/quality rating (distinct from `item.star` / `item.consumerRating`). |
+| `name` | string \| null | Hotel display name. |
+| `itemCode` | string | Supplier/system hotel identifier. |
+| `currency` / `currencySign` | string | Currency (and its display symbol) of the hotel's first room class — used as the hotel's headline currency. |
+| `hotelDetails` | object \| null | Full hotel detail payload (images, address, etc.) used by [`HotelInfo`](HotelInfo). **Always `null` from `GetHotels`** — call `HotelInfo` to get it populated. |
+| `freeCxl` | bool | `true` if at least one of this hotel's `roomClasses` still has an open free-cancellation window (`cxl.limitDate` in the future). Drives the "Free cancellation" filter. |
+| `images` | array of `{ desc, imageLink }` | Up to 10 hotel images. |
+| `item` | object | Supplier/system identifiers and star rating — see [`item`](#item) below. |
+| `addressInfo` | object | `{ email, address, city, country, zip, phone }` — hotel contact/address, straight from the supplier. |
+| `roomClasses` | array of `RoomClass` | Priced room offers for this hotel — see [`roomClasses`](#roomclasses-roomclass) below. |
+| `htuKey` | string | **Unique key for this hotel result.** Required by `HotelInfo`, `ChargeConditions`, `BeginOneHotelSearch` and `Book`. |
+| `position` | object | Map coordinates + distance from the search center — see [`position`](#position) below. |
+| `oneHotelSearchFailed` | bool | Set when a targeted single-hotel re-search for this hotel (done during booking) came back empty/failed. **Always `false` during normal `GetHotels` polling.** |
+
+#### `priority`
+
+| Field | Type | Notes |
+|---|---|---|
+| `ppu` | int | Not currently used by the front end; no documentation in the shared library either. |
+| `suppBestVal` | bool | When sorting by "recommended", the first hotel (after distance-sorting) with `suppBestVal = true` is pinned to the top of the list as the "closest/best match" and flagged `similarHotel`. |
+| `internalBestVal` | int | Drives the "recommended" sort (primary sort key, ties broken by lowest price) and the recommendation badge on the hotel card. Non-zero maps to a label: `10` → system recommended, `20` → travel-agent recommended, `30`/`50` → client recommended; `0` = no recommendation. |
+| `value` | int | Not currently used by the front end; no documentation in the shared library either. |
+
+#### `info`
+
+| Field | Type | Notes |
+|---|---|---|
+| `picture` | string | Main hotel photo URL. |
+| `cityName` | string | City name text. |
+| `description` | string | Full hotel description text. |
+| `remarks` / `remCondition` | string | Supplier remark text and the condition code it applies under. |
+| `hotelFacility` / `roomFacility` | string | Raw semicolon-delimited facility/amenity codes, at hotel level and room level respectively. |
+| `hotelAttributes` | string | Raw attribute/facility code list — the source string parsed into `hotFacilities` above. |
+| `hotelTypes` | string | Hotel type classification code(s) (e.g. resort/business/boutique). |
+| `hotelTreatments` | string | Treatment/spa or special-treatment codes offered. |
+
+#### `item`
+
+| Field | Type | Notes |
+|---|---|---|
+| `sysSupp` / `sysSuppCode` | string | Supplier system name / code (used for per-supplier grouping and stats). |
+| `code` | string | Hotel code within that supplier system — this is the `hotelItemCode` needed by [`BeginOneHotelSearch`](BeginOneHotelSearch). |
+| `durl` | string | Direct link to the hotel on the supplier's own site. Not currently used by the front end. |
+| `bpid` | string | **BePro's canonical, cross-supplier hotel ID.** Used to fetch TripAdvisor reviews, preferred-hotel info, and AI-generated hotel info for this property. |
+| `name` | string | Hotel name (duplicate of the top-level `name`). |
+| `numberOfReviews` | int | Review count. |
+| `star` | number | Official star rating; setting it server-side also regenerates `starsHtml`. |
+| `starsHtml` | string | Server-rendered HTML for the star display (filled/half/outline star icons). Not currently used by the front end (which renders stars itself from `star`). |
+| `consumerRating` | number | Guest/review-based rating score, distinct from the official `star` rating. |
+| `type` | string | Hotel type code. |
+
+#### `roomClasses` (`RoomClass`)
+
+| Field | Type | Notes |
+|---|---|---|
+| `suppDesc` | string | Supplier's own room-class description. |
+| `remarks` / `remCondition` | string | Rate/room remark text and its condition code (e.g. `"Free self parking"`). |
+| `status` | string | Availability/booking status code for this room class. |
+| `desc` | string | Room-class description. |
+| `checkIn` / `checkOut` | date | Stay dates for this room class. |
+| `bToken` | string | Booking token for this rate — needed by `HotelInfo`, `ChargeConditions`, `BeginOneHotelSearch`. |
+| `nights` | int | Number of nights in the stay. |
+| `price` | object | See [`price`](#price) below. |
+| `cxl` | `{ limitDate }` | Cancel-for-free deadline — normalized to midnight and shifted back one day from the raw supplier cutoff as a safety buffer. |
+| `hotelRooms` | array | Individual bookable room rows within this class — see [`hotelRooms`](#hotelrooms-hotelroom) below. |
+| `rcUniqueKey` | string | Unique key for this room class. Needed as `roomId` for [`Book`](Book). |
+| `board.basis` | object | `{ desc, code, descHtml, localDesc }` — meal plan. `code` (e.g. `"RO"`, `"BB"`) drives meal filtering; `descHtml` is a server-built utensils icon shown for any board except Room Only (`"RO"`). |
+| `hasNonRefundRoom` | bool | Computed: `true` once `cxl.limitDate` has already passed, i.e. the room is now effectively non-refundable. |
+
+#### `price`
+
+| Field | Type | Notes |
+|---|---|---|
+| `currency` / `currencySymbol` | string | Rate currency and its display symbol. |
+| `value` | number | Sell price shown to the guest, in `currency`. |
+| `usd` / `eur` / `gbp` / `loc` | number | `value` converted into USD / EUR / GBP / the account's local currency. |
+| `llv` | string | Internal "Level 2" net-rate indicator, returned only to privileged agents/branches (`User_group_id ≥ 60` or branch has `OrderNetDisplayLevelTwo`); otherwise `"0"`. Front end uses it as a price multiplier (`value *= llv`) under one pricing display mode. |
+| `mv` | string | Internal "Level 1" net-rate indicator, returned only to internal-account branches with that visibility level; otherwise `"0"`. Same multiplier usage as `llv`, under the other pricing display mode. |
+| `priceAvg` | number | `value / nights` — average nightly price. |
+| `originalValue` / `originalCurrency` | number / string | Snapshot of `value`/`currency` taken before currency conversion — the original supplier-quoted price. |
+
+#### `hotelRooms` (`HotelRoom`)
+
+Most of these come straight from the external, compiled supplier library and have no source comments — codes marked *(inferred)* are a best guess from naming/typical hotel room-mapping conventions, not confirmed in code.
+
+| Field | Type | Notes |
+|---|---|---|
+| `tKey` / `gKey` | string | Room-type / room-group mapping keys *(inferred — GIATA-style room type/group identifiers)*. Not used by the front end. |
+| `bpHr` | string | BePro-internal room identifier, parallel to `item.bpid` at hotel level *(inferred)*. Not used by the front end. |
+| `condition` | string | Booking condition text/code for the room. |
+| `localDesc` | string | Localized room description. |
+| `grp`, `brd`, `bdr`, `blc`, `typ`, `vew`, `bed`, `ada`, `cat`, `sgl`, `shr`, `cap` | string | Short supplier-side room attribute codes — group, board, bedrooms, balcony, type, view, bed type, accessibility, category, single/shared occupancy, capacity *(all inferred from naming; none currently used by the front end)*. |
+| `pax` | string | Raw occupancy configuration code for the room *(inferred; distinct from the computed `numAdt`/`numPax`/`numCnn` below)*. |
+| `sysDesc` | string | System-generated/internal room description. |
+| `bToken` | string | Booking token for this specific room row. |
+| `nonRefund` | int | Non-refundable flag/code for the room rate. Not currently used by the front end (which relies on `roomClasses[].hasNonRefundRoom` / `cxl.limitDate` instead). |
+| `availRooms` | int | Number of rooms of this type still available. |
+| `ccMust` | int | Credit card / guarantee required to hold this room *(inferred)*. |
+| `code` | string | Raw supplier room-type code. |
+| `desc` | string | Room type description — always returned Title-Cased server-side regardless of how the supplier sent it. |
+| `numAdt` / `numPax` / `numCnn` | int | Adults / total occupants / children this room is configured for — derived server-side from `sysCode`, not simply passed through from the supplier. |
+| `sysCode` | string | The raw system room code (e.g. `O2A1C`) that `numAdt`/`numPax`/`numCnn` are derived from. |
+| `paxCodes` | array&lt;int&gt; | Traveler/passenger identifiers assigned to this room at booking time. |
+| `suppliments` | array | Extra items attached to the room (e.g. breakfast add-on, resort fee). |
+| `roomPriceBreakdown` | array | Per-component/per-night price breakdown for the room. |
+| `priceChangeType` | enum \| null | Flags whether the price changed since an earlier quote. Not currently used by the front end. |
+
+#### `position`
+
+| Field | Type | Notes |
+|---|---|---|
+| `latitude` / `longitude` | number | Hotel coordinates. |
+| `pip` | string | "Point-in-polygon" flag — `"1"` if the hotel falls inside the search's polygon/radius. Drives the map-radius filter and colors the distance label green (`"1"`) or red (otherwise) on the hotel card. |
+| `distance` | number | Distance from the search's reference point (e.g. city center) to the hotel. |
+| `distanceText` | string | Fallback distance label shown when no explicit location filter name is set. Currently hardcoded server-side to `"the center"` regardless of the actual reference point. |
 
 ### Polling recommendations
 
