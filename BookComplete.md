@@ -2,6 +2,101 @@
 
 > Step 9 (final): confirms the held booking created by `Book`, with the guest/passenger details and payment choice. If `creditCard` is `true`, redirect the guest to the returned `PaymentUrl` to complete payment.
 
+**Request Example**
+```json
+{
+  "orderId": 202530,
+  "paxes": [
+    {
+      "paxTypeCode": "ADT",
+      "paxCode": 1,
+      "tz": null,
+      "title": "mr",
+      "gender": "M",
+      "firstName": "Vitalii",
+      "lastName": "Dziuba",
+      "dob": "2001-09-14",
+      "passportNumber": "",
+      "passportValidTill": "2026-09-14",
+      "citizenship": "IL",
+      "phone": "+972037777777",
+      "phone2": null,
+      "address": null,
+      "note": null,
+      "email": "vitalii@beprotravel.com",
+      "email2": null,
+      "flightMeal": null,
+      "flightFF_AirlineCode": null,
+      "flightFF_Number": null,
+      "param_1": null,
+      "insurance": null,
+      "insuranceExtensions": null,
+      "idNumber": 0,
+      "numberOfInsuranceDays": 0,
+      "baggageOutbound": null,
+      "baggageInbound": null,
+      "suppliments": []
+    },
+    {
+      "paxTypeCode": "ADT",
+      "paxCode": 2,
+      "tz": null,
+      "title": "mr",
+      "gender": "M",
+      "firstName": "Liuda",
+      "lastName": "Dziuba",
+      "dob": "2001-09-14",
+      "passportNumber": "",
+      "passportValidTill": "2026-09-14",
+      "citizenship": "IL",
+      "phone": null,
+      "phone2": null,
+      "address": null,
+      "note": null,
+      "email": null,
+      "email2": null,
+      "flightMeal": null,
+      "flightFF_AirlineCode": null,
+      "flightFF_Number": null,
+      "param_1": null,
+      "insurance": null,
+      "insuranceExtensions": null,
+      "idNumber": 0,
+      "numberOfInsuranceDays": 0,
+      "baggageOutbound": null,
+      "baggageInbound": null,
+      "suppliments": []
+    }
+  ],
+  "creditCard": false,
+  "paymentSettings": {
+    "typeOfTransaction": "Normal",
+    "numberOfCreditPayments": 1,
+    "numberOfRegularPayments": 1,
+    "listOfCreditPayments": [
+      {
+        "disabled": false,
+        "selected": false,
+        "text": "0 Payments Credit",
+        "value": "0"
+      }
+    ],
+    "listOfRegularPayments": [],
+    "fullPriceInShekel": 0
+  },
+  "screenshots": [
+    "data:image/jpeg;base64 "
+  ],
+  "companyId": "PRVT",
+  "tripId": "0",
+  "couponAmount": 0,
+  "specialRequestMessage": "",
+  "docket": "",
+  "tourSubject": "",
+  "language": 1
+}
+```
+
 ### Request body
 
 | Field | Type | Required | Notes |
@@ -30,6 +125,8 @@ Field-by-field required/optional-ness for guests is **server-driven** per accoun
 - All other `Pax` fields (`passportNumber`, `dob`, loyalty/insurance/baggage fields, etc.) can be left null/default for a plain hotel booking — see [Data Models](Data-Models#guestpax-orderpaxesmodel) for the full field list and which ones are flights/packages-only.
 
 Confirm the exact mandatory-field set for your account with your integration contact, and consider fetching/mirroring whatever equivalent configuration your account is given, rather than hard-coding a single set of "required" fields across all accounts.
+
+[BookCompleteFullResponse.json](https://github.com/user-attachments/files/32274460/BookCompleteFullResponse.json)
 
 ### Response — `BookCompleteResult`
 
