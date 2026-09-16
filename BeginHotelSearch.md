@@ -39,6 +39,34 @@ Every room is separated by `;`. Within a room, the first number is the adult cou
 | `1_5_7_3_8` | 1 room: 1 adult + 4 children aged 5, 7, 3, 8 |
 | `2_1` | 1 room: 2 adults + 1 infant |
 
+**1 Adults Example**
+```json
+{
+  "checkIn": "2026-10-01",
+  "checkOut": "2026-10-05",
+  "starRating": 0,
+  "nationality": "IL",
+  "searchRadius": 8,
+  "city": "Berlin, Germany",
+  "id": "DE",
+  "lat": 52.52000659999999,
+  "lon": 13.404954,
+  "roomsString": "1"
+}
+```
+
+**1 Adult 1 Response**
+```json
+{
+    "searchToken": "056655c3-dd1a-4a15-b205-19c3802c6399",
+    "currencyCode": "EUR",  
+    "sysToken": "3_Json_HTL-5823_007.3_3126",
+    "geoSearch": null,
+    "hasErrors": false,
+    "errorMessage": null
+}
+``` 
+
 **2 Adults 1 Child Example**
 ```json
 {
@@ -66,5 +94,33 @@ Every room is separated by `;`. Within a room, the first number is the adult cou
     "errorMessage": null
 }
 ```       
+
+**2 Rooms 2 Adults 1 Infant Example**
+```json
+{
+  "checkIn": "2026-10-01",
+  "checkOut": "2026-10-05",
+  "starRating": 0,
+  "nationality": "IL",
+  "searchRadius": 8,
+  "city": "Berlin, Germany",
+  "id": "DE",
+  "lat": 52.52000659999999,
+  "lon": 13.404954,
+  "roomsString": "2;2_1"
+}
+```
+
+**2 Rooms 2 Adults 1 Infant Response**
+```json
+{
+    "searchToken": "b66be593-fc31-4f4f-a52a-a10bf76476f3",
+    "currencyCode": "EUR",  
+    "sysToken": "138_Json_HTL-3836_746.138_9878",
+    "geoSearch": null,
+    "hasErrors": false,
+    "errorMessage": null
+}
+```  
 
 Full response json with area polygon: [BeginHotelSearchFullResponse.json](https://github.com/user-attachments/files/32241619/BeginHotelSearchFullResponse.json)    
