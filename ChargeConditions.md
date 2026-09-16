@@ -4,6 +4,15 @@
 
 ## Request body
 
+**Request Example**
+```json
+{
+    "searchToken": "677e56d9-e024-44d6-8290-ab15f8b90962",
+    "roomBTokenList": ["‡536‡DE.Berlin‡ostr‡singer109_2‡d05b9553‡IL‡DE‡~~0"],
+    "language": "He"
+}
+```
+
 | Field | Type | Notes |
 |---|---|---|
 | `searchToken` | string | `SearchToken` from `BeginHotelSearch`. |
