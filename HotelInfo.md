@@ -14,6 +14,19 @@ Unlike most other endpoints, the parameters are sent as individual values rather
 | `afterOneHotelSearch` | bool | no | Set `true` when `searchToken`/`hotelUkey`/`roomBToken` come from `BeginOneHotelSearch`/`GetOneHotelSearchData` rather than the original search. |
 | `aiStoreKey` | string | no | Advanced/optional — leave empty unless instructed otherwise. |
 
+**Request Example**
+```json
+{
+  "hotelUkey": "73b42116",
+  "searchToken": "613f7044-5f8a-439e-ae42-f33459b23e6a",
+  "roomBToken": "‡536‡DE.Berlin‡tboh‡1011787‡600229d0‡IL‡DE‡~~0"
+}
+```
+
+**Response Example**
+
+[HotelInfoFullResponse.json](https://github.com/user-attachments/files/32273493/HotelInfoFullResponse.json)
+
 ## Response
 
 | Field | Type | Notes |
