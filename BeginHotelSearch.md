@@ -131,4 +131,6 @@ Every room is separated by `;`. Within a room, the first number is the adult cou
 
 Full response json with area polygon: [BeginHotelSearchFullResponse.json](https://github.com/user-attachments/files/32241619/BeginHotelSearchFullResponse.json)    
 
+Fields searchToken, sysToken from response need to further step GetHotels in request body.
+
 Continue with [`GetHotels`](GetHotels) using these four values.
