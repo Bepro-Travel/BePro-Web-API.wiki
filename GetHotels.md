@@ -8,7 +8,6 @@
 |---|---|---|
 | `searchToken` | string | From `BeginHotelSearch`. |
 | `sysToken` | string | From `BeginHotelSearch`. |
-| `skip` | int? | Reserved for future paging — not currently used. Leave `null`. |
 
 ### Response
 
