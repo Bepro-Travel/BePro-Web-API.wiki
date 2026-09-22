@@ -91,6 +91,9 @@ Every room is separated by `;`. Within a room, the first number is the adult cou
 }
 ```
 
+<img alt="image" src="https://github.com/user-attachments/assets/e8743d28-b6f9-45f4-93d9-760e84e8b046" />
+
+
 **2 Adults 1 Child Response**
 ```json
 {
@@ -102,6 +105,9 @@ Every room is separated by `;`. Within a room, the first number is the adult cou
     "errorMessage": null
 }
 ```       
+
+<img alt="image" src="https://github.com/user-attachments/assets/22006a64-4feb-4eb5-aedf-4c20004c3a17" />
+
 
 ***
 
