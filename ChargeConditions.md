@@ -67,6 +67,9 @@
 }
 ```
 
+<img alt="image" src="https://github.com/user-attachments/assets/ea556f1e-ccdf-4e1d-a479-2614f17f7373" />
+
+
 ## Response
 
 | Field | Type | Notes |
