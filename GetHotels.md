@@ -433,6 +433,10 @@ Each entry in `hotels[]` is a `HotelCommon` object (same shape referenced from [
 | `board.basis` | object | `{ desc, code, descHtml, localDesc }` — meal plan. `code` (e.g. `"RO"`, `"BB"`) drives meal filtering; `descHtml` is a server-built utensils icon shown for any board except Room Only (`"RO"`). |
 | `hasNonRefundRoom` | bool | Computed: `true` once `cxl.limitDate` has already passed, i.e. the room is now effectively non-refundable. |
 
+
+<img alt="image" src="https://github.com/user-attachments/assets/15e650a6-8910-43d4-b084-a9998ac2f535" />
+
+
 #### `price`
 
 | Field | Type | Notes |
