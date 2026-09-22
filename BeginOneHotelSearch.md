@@ -46,6 +46,9 @@ Per item:
 }
 ```
 
+<img alt="image" src="https://github.com/user-attachments/assets/810f4b56-ff1f-47d0-807a-cde125e362c8" />
+
+
 ### Response
 
 | Field | Type | Notes |
