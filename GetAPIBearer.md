@@ -39,4 +39,5 @@ eyJhbGciOiJ..JWT Token Body...G2pnMn4lgJhg
 ```
 
 **Postman Example:**
+
 <img alt="image" src="https://github.com/user-attachments/assets/78125aff-a165-44a0-b31b-acc505376524" />
