@@ -206,6 +206,9 @@
 }
 ```
 
+<img alt="image" src="https://github.com/user-attachments/assets/0ecaf0b3-9eea-4ef7-b789-c436553ed46e" />
+
+
 ### Notes
 
 - Recommended polling interval: every **1–2 seconds**, same as `GetHotels`.
