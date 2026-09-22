@@ -225,4 +225,9 @@ From the parsed `googleResponse`, take the `place_id` of the prediction the user
 { "predictions": [ { "description": "Berlin, Germany", "place_id": "ChIJAVkDPzdOqEcRcDteb9zeM8U", ... } ] }
 ```
 
+**Screenshot Example**
+
+<img alt="image" src="https://github.com/user-attachments/assets/fbb38819-a862-4749-9c72-31aea852dbd8" />
+
+
 Continue with [`GetGooglePredictionDetails`](GetGooglePredictionDetails).
