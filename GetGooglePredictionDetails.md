@@ -188,5 +188,6 @@ This endpoint is rate-limited — see [Conventions & Error Handling](Conventions
 
 <img alt="image" src="https://github.com/user-attachments/assets/c640108c-9333-4b93-b7d9-60585db84cff" />
 
+***
 
 Continue with [`BeginHotelSearch`](BeginHotelSearch) using these four values.
