@@ -348,6 +348,9 @@
 }
 ```
 
+<img alt="image" src="https://github.com/user-attachments/assets/0c51eef9-5a96-4118-986c-1a1b8facd3e1" />
+
+
 ### Hotel fields (in `hotels[]`)
 
 Each entry in `hotels[]` is a `HotelCommon` object (same shape referenced from [Data Models → Hotel](Data-Models#hotel)). Full field-by-field reference for the raw payload:
