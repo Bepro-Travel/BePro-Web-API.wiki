@@ -97,6 +97,12 @@
 }
 ```
 
+<img alt="image" src="https://github.com/user-attachments/assets/7e63b34b-e4d1-48da-a9b4-5b462c644576" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/5a063bd6-45a5-450a-ae08-136227ba61a7" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/edd20bd5-c346-4646-857c-42da3e1cbe65" />
+
 ### Request body
 
 | Field | Type | Required | Notes |
