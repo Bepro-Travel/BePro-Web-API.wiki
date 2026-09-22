@@ -70,6 +70,9 @@ Every room is separated by `;`. Within a room, the first number is the adult cou
 }
 ``` 
 
+<img alt="image" src="https://github.com/user-attachments/assets/1c2d799c-f7b9-4af7-b758-a9e4accd31d2" />
+
+
 ***
 
 **2 Adults 1 Child Example**
