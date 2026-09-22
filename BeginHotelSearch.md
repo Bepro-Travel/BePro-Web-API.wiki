@@ -54,6 +54,9 @@ Every room is separated by `;`. Within a room, the first number is the adult cou
   "roomsString": "1"
 }
 ```
+**
+<img alt="image" src="https://github.com/user-attachments/assets/839a58e5-ed5b-4ba3-aa23-79c69c0edeb0" />
+**
 
 **1 Adult 1 Response**
 ```json
