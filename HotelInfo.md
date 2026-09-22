@@ -54,6 +54,9 @@ Unlike most other endpoints, the parameters are sent as individual values rather
 | `images` | array | `{ desc, imageLink }` (or similar) hotel gallery images. |
 | `roomFacilities`, `hotelFacilities`, `areaDetails` | array of string | Facility lists for display. |
 
+<img alt="image" src="https://github.com/user-attachments/assets/6c57442a-6ebc-48cf-baf3-b4c62c260de2" />
+
+
 ## Notes
 
 - **Two lookup paths**, based on `afterOneHotelSearch`:
