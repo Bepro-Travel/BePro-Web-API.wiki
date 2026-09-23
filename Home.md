@@ -4,8 +4,8 @@ Available sections:
 
 | Section | Description |
 |---|---|
-| [Hotels](Hotel-Search-and-Booking-Guide) | Hotel Search & Booking API step-by-step guide |
-| [Flights](Flights) | Coming soon |
-| [Packages](Packages) | Coming soon |
-| [Transfers](Transfers) | Coming soon |
-| [Orders](Orders) | Coming soon |
+| [Hotels](Hotel-Search-and-Booking-Guide) | Hotel Search & Booking API |
+| [Flights](Flights) | Flight Search & Booking API |
+| [Packages](Packages) | Packages Search & Booking API |
+| [Transfers](Transfers) | Transfers Search & Booking API |
+| [Orders](Orders) | Manage orders |
