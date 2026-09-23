@@ -13,6 +13,10 @@ This wiki documents the **Client API** — the public HTTP API used to search ho
 
 All routes below are relative to `BASE_URL` and live under `/backend/...` (e.g. `POST {BASE_URL}/backend/Hotels/BeginHotelSearch`).
 
+## Authorization
+
+See [Authentication and Setup](Authentication-and-Setup) for how to obtain and use the Bearer token required by every endpoint below.
+
 ## Execution Flow
 
 | Step | Endpoint | Method | Purpose |
