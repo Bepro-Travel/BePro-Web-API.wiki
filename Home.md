@@ -2,4 +2,8 @@
 
 Available sections:
 
-- [Hotel Search](Hotel-Search-and-Booking-Guide) — Hotel Search & Booking API step-by-step guide
+- [Hotels](Hotel-Search-and-Booking-Guide) — Hotel Search & Booking API step-by-step guide
+- [Flights](Flights)
+- [Packages](Packages)
+- [Transfers](Transfers)
+- [Orders](Orders)
