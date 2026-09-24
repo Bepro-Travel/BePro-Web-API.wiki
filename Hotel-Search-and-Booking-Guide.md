@@ -19,10 +19,7 @@ See [Authentication and Setup](Authentication-and-Setup) for how to obtain and u
 
 ## Autocomplete
 
-| Endpoint | Method | Purpose |
-|---|---|---|
-| [`GetGooglePrediction`](GetGooglePrediction) | POST | Free-text destination autocomplete |
-| [`GetGooglePredictionDetails`](GetGooglePredictionDetails) | POST | Resolve a place to city/country/lat/lon |
+See [Autocomplete](Autocomplete) for turning free-text destination input into the `city`/`id`/`lat`/`lon` values `BeginHotelSearch` needs.
 
 ## Execution Flow
 
