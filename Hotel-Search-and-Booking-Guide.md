@@ -17,6 +17,13 @@ All routes below are relative to `BASE_URL` and live under `/backend/...` (e.g. 
 
 See [Authentication and Setup](Authentication-and-Setup) for how to obtain and use the Bearer token required by every endpoint below.
 
+## Autocomplete
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| [`GetGooglePrediction`](GetGooglePrediction) | POST | Free-text destination autocomplete |
+| [`GetGooglePredictionDetails`](GetGooglePredictionDetails) | POST | Resolve a place to city/country/lat/lon |
+
 ## Execution Flow
 
 | Step | Endpoint | Method | Purpose |
