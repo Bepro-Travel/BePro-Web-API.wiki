@@ -30,17 +30,17 @@ See [Autocomplete](Autocomplete) for turning free-text destination input into th
 | Step | Endpoint | Method | Purpose |
 |---|---|---|---|
 | 2.1 | [`GetGooglePrediction`](GetGooglePrediction) | POST | Free-text destination autocomplete |
-| 2.1.1 | [`GetGooglePredictionDetails`](GetGooglePredictionDetails) | POST | Resolve a place to city/country/lat/lon |
+| &emsp;&emsp;2.1.1 | &emsp;&emsp;[`GetGooglePredictionDetails`](GetGooglePredictionDetails) | POST | Resolve a place to city/country/lat/lon |
 
 ### 3. Hotel Search
 
 | Step | Endpoint | Method | Purpose |
 |---|---|---|---|
 | 3.1 | [`BeginHotelSearch`](BeginHotelSearch) | POST | Start an async hotel search |
-| 3.1.1 | [`GetHotels`](GetHotels) | POST | Poll for hotel results |
+| &emsp;&emsp;3.1.1 | &emsp;&emsp;[`GetHotels`](GetHotels) | POST | Poll for hotel results |
 | 3.2 | [`HotelInfo`](HotelInfo) | POST | Get full hotel/room details |
 | 3.3 | [`BeginOneHotelSearch`](BeginOneHotelSearch) | POST | Live re-check a room before booking |
-| 3.3.1 | [`GetOneHotelSearchData`](GetOneHotelSearchData) | POST | Poll the live re-check |
+| &emsp;&emsp;3.3.1 | &emsp;&emsp;[`GetOneHotelSearchData`](GetOneHotelSearchData) | POST | Poll the live re-check |
 | 3.4 | [`ChargeConditions`](ChargeConditions) | POST | Get cancellation policy for room(s) |
 
 ### 4. Book
