@@ -1059,6 +1059,9 @@ Parameters are sent as individual values rather than a JSON body (still via `POS
 
 <img alt="image" src="https://github.com/user-attachments/assets/d3fe6315-75a1-4e90-ab3f-af581f22a53b" />
 
+<img src="https://github.com/user-attachments/assets/873189c8-f686-4050-89e2-a77366abd3ca" />
+
+
 <img alt="image" src="https://github.com/user-attachments/assets/3ad17dab-3ba7-44eb-a157-abd53f923d15" />
 
 <img alt="image" src="https://github.com/user-attachments/assets/934f8981-831f-426e-b841-d507550193a7" />
