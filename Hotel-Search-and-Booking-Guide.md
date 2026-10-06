@@ -47,8 +47,8 @@ See [Autocomplete](Autocomplete) for turning free-text destination input into th
 
 | Step | Endpoint | Method | Purpose |
 |---|---|---|---|
-| 4 | [`Book`](Book) | POST | Create a held (unpaid) booking |
-| 4 | [`BookComplete`](BookComplete) | POST | Confirm the booking with guest details and payment |
+| 4.1 | [`Book`](Book) | POST | Create a held (unpaid) booking |
+| 4.2 | [`BookComplete`](BookComplete) | POST | Confirm the booking with guest details and payment |
 
 ## Example Projects
 
