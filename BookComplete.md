@@ -97,6 +97,161 @@
 }
 ```
 
+**Request for 1 Adult 3 children Example**
+```json
+{
+	"orderId": 203007,
+	"paxes": [
+		{
+			"paxTypeCode": "ADT",
+			"paxCode": 1,
+			"tz": null,
+			"title": "mr",
+			"gender": "M",
+			"firstName": "Alexander",
+			"lastName": "Yeroshenko",
+			"dob": "2001-10-06",
+			"passportNumber": "",
+			"passportValidTill": "2026-10-06",
+			"citizenship": "IL",
+			"phone": "+972037777777",
+			"phone2": null,
+			"address": null,
+			"note": null,
+			"email": "alexandr@beprotravel.com",
+			"email2": null,
+			"flightMeal": null,
+			"flightFF_AirlineCode": null,
+			"flightFF_Number": null,
+			"param_1": null,
+			"insurance": null,
+			"insuranceExtensions": null,
+			"idNumber": 0,
+			"numberOfInsuranceDays": 0,
+			"baggageOutbound": null,
+			"baggageInbound": null,
+			"suppliments": []
+		},
+		{
+			"paxTypeCode": "CNN",
+			"paxCode": 2,
+			"tz": null,
+			"title": "mr",
+			"gender": "C",
+			"firstName": "Bob",
+			"lastName": "Yeroshenko",
+			"dob": "2021-10-13",
+			"passportNumber": "",
+			"passportValidTill": "2026-10-06",
+			"citizenship": "IL",
+			"phone": null,
+			"phone2": null,
+			"address": null,
+			"note": null,
+			"email": null,
+			"email2": null,
+			"flightMeal": null,
+			"flightFF_AirlineCode": null,
+			"flightFF_Number": null,
+			"param_1": null,
+			"insurance": null,
+			"insuranceExtensions": null,
+			"idNumber": 0,
+			"numberOfInsuranceDays": 0,
+			"baggageOutbound": null,
+			"baggageInbound": null,
+			"suppliments": []
+		},
+		{
+			"paxTypeCode": "CNN",
+			"paxCode": 3,
+			"tz": null,
+			"title": "mr",
+			"gender": "C",
+			"firstName": "John",
+			"lastName": "Yeroshenko",
+			"dob": "2018-10-11",
+			"passportNumber": "",
+			"passportValidTill": "2026-10-06",
+			"citizenship": "IL",
+			"phone": null,
+			"phone2": null,
+			"address": null,
+			"note": null,
+			"email": null,
+			"email2": null,
+			"flightMeal": null,
+			"flightFF_AirlineCode": null,
+			"flightFF_Number": null,
+			"param_1": null,
+			"insurance": null,
+			"insuranceExtensions": null,
+			"idNumber": 0,
+			"numberOfInsuranceDays": 0,
+			"baggageOutbound": null,
+			"baggageInbound": null,
+			"suppliments": []
+		},
+		{
+			"paxTypeCode": "CNN",
+			"paxCode": 4,
+			"tz": null,
+			"title": "mr",
+			"gender": "C",
+			"firstName": "Olg",
+			"lastName": "Yeroshenko",
+			"dob": "2015-11-26",
+			"passportNumber": "",
+			"passportValidTill": "2026-10-06",
+			"citizenship": "IL",
+			"phone": null,
+			"phone2": null,
+			"address": null,
+			"note": null,
+			"email": null,
+			"email2": null,
+			"flightMeal": null,
+			"flightFF_AirlineCode": null,
+			"flightFF_Number": null,
+			"param_1": null,
+			"insurance": null,
+			"insuranceExtensions": null,
+			"idNumber": 0,
+			"numberOfInsuranceDays": 0,
+			"baggageOutbound": null,
+			"baggageInbound": null,
+			"suppliments": []
+		}
+	],
+	"creditCard": false,
+	"paymentSettings": {
+		"typeOfTransaction": "Normal",
+		"numberOfCreditPayments": 1,
+		"numberOfRegularPayments": 1,
+		"listOfCreditPayments": [
+			{
+				"disabled": false,
+				"selected": false,
+				"text": "0 Payments Credit",
+				"value": "0"
+			}
+		],
+		"listOfRegularPayments": [],
+		"fullPriceInShekel": 0
+	},
+	"screenshots": [
+		
+	],
+	"companyId": "PRVT",
+	"tripId": "0",
+	"couponAmount": 0,
+	"specialRequestMessage": "",
+	"docket": "",
+	"tourSubject": "",
+	"language": 1
+}
+```
+
 <img alt="image" src="https://github.com/user-attachments/assets/7e63b34b-e4d1-48da-a9b4-5b462c644576" />
 
 <img alt="image" src="https://github.com/user-attachments/assets/5a063bd6-45a5-450a-ae08-136227ba61a7" />
