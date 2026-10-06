@@ -1055,6 +1055,10 @@ Parameters are sent as individual values rather than a JSON body (still via `POS
     "errorMessage": null
 }
 ```
+### Number of children placed in numCnn field to show DOB selectors
+
+<img alt="image" src="https://github.com/user-attachments/assets/d3fe6315-75a1-4e90-ab3f-af581f22a53b" />
+
 <img alt="image" src="https://github.com/user-attachments/assets/3ad17dab-3ba7-44eb-a157-abd53f923d15" />
 
 <img alt="image" src="https://github.com/user-attachments/assets/934f8981-831f-426e-b841-d507550193a7" />
