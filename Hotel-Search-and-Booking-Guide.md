@@ -36,19 +36,19 @@ See [Autocomplete](Autocomplete) for turning free-text destination input into th
 
 | Step | Endpoint | Method | Purpose |
 |---|---|---|---|
-| 3.1 | [`BeginHotelSearch`](BeginHotelSearch) | POST | Start an async hotel search |
-| &emsp;&emsp;3.1.1 | &emsp;&emsp;[`GetHotels`](GetHotels) | POST | Poll for hotel results |
-| 3.2 | [`HotelInfo`](HotelInfo) | POST | Get full hotel/room details |
-| 3.3 | [`BeginOneHotelSearch`](BeginOneHotelSearch) | POST | Live re-check a room before booking |
-| &emsp;&emsp;3.3.1 | &emsp;&emsp;[`GetOneHotelSearchData`](GetOneHotelSearchData) | POST | Poll the live re-check |
-| 3.4 | [`ChargeConditions`](ChargeConditions) | POST | Get cancellation policy for room(s) |
+| 3 | [`BeginHotelSearch`](BeginHotelSearch) | POST | Start an async hotel search |
+| &emsp;&emsp; | &emsp;&emsp;[`GetHotels`](GetHotels) | POST | Poll for hotel results |
+| 3.1 | [`HotelInfo`](HotelInfo) | POST | Get full hotel/room details |
+| 3.2 | [`BeginOneHotelSearch`](BeginOneHotelSearch) | POST | Live re-check a room before booking |
+| &emsp;&emsp; | &emsp;&emsp;[`GetOneHotelSearchData`](GetOneHotelSearchData) | POST | Poll the live re-check |
+| 3.3 | [`ChargeConditions`](ChargeConditions) | POST | Get cancellation policy for room(s) |
 
 ### 4. Book
 
 | Step | Endpoint | Method | Purpose |
 |---|---|---|---|
-| 4.1 | [`Book`](Book) | POST | Create a held (unpaid) booking |
-| 4.2 | [`BookComplete`](BookComplete) | POST | Confirm the booking with guest details and payment |
+| 4 | [`Book`](Book) | POST | Create a held (unpaid) booking |
+| 4 | [`BookComplete`](BookComplete) | POST | Confirm the booking with guest details and payment |
 
 ## Example Projects
 
