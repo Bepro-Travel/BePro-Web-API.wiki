@@ -21,7 +21,7 @@ See [Authentication and Setup](Authentication-and-Setup) for how to obtain and u
 
 | Step | Endpoint | Method | Purpose |
 |---|---|---|---|
-| 1.1 | [`GetAPIBearer`](GetAPIBearer) | GET | Exchange Basic Auth for a Bearer JWT |
+| 1 | [`GetAPIBearer`](GetAPIBearer) | GET | Exchange Basic Auth for a Bearer JWT |
 
 ### 2. Autocomplete
 
@@ -29,8 +29,8 @@ See [Autocomplete](Autocomplete) for turning free-text destination input into th
 
 | Step | Endpoint | Method | Purpose |
 |---|---|---|---|
-| 2.1 | [`GetGooglePrediction`](GetGooglePrediction) | POST | Free-text destination autocomplete |
-| &emsp;&emsp;2.1.1 | &emsp;&emsp;[`GetGooglePredictionDetails`](GetGooglePredictionDetails) | POST | Resolve a place to city/country/lat/lon |
+| 2 | [`GetGooglePrediction`](GetGooglePrediction) | POST | Free-text destination autocomplete |
+| &emsp;&emsp; | &emsp;&emsp;[`GetGooglePredictionDetails`](GetGooglePredictionDetails) | POST | Resolve a place to city/country/lat/lon |
 
 ### 3. Hotel Search
 
