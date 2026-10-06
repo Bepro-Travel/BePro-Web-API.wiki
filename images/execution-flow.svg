@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1366 480" width="1366" height="480" role="img" aria-labelledby="t d">
+  <title id="t">Execution Flow</title>
+  <desc id="d">Four stages of the Client API flow: Authorization (GetAPIBearer), Autocomplete (GetGooglePrediction, GetGooglePredictionDetails), Hotel Search (BeginHotelSearch, GetHotels, HotelInfo, BeginOneHotelSearch, GetOneHotelSearchData, ChargeConditions) and Book (Book, BookComplete).</desc>
+  <style>
+    text { font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif; fill: #fff; text-anchor: middle; }
+    .stage { font-size: 30px; font-weight: 700; letter-spacing: 0.5px; }
+    .call  { font-size: 14px; font-weight: 700; }
+    .item  { font-size: 15px; text-anchor: start; }
+    .rule  { stroke: #fff; stroke-width: 2; }
+    .node  { fill: #000; stroke: #fff; stroke-width: 6; }
+    .arrow { fill: #fff; }
+    .dot   { fill: #fff; }
+    .sub   { fill: none; stroke: #fff; stroke-width: 1.8; }
+    .c1 { fill: #ff3333; }
+    .c2 { fill: #e60000; }
+    .c3 { fill: #b30000; }
+    .c4 { fill: #800000; }
+  </style>
+
+  <!-- stage columns -->
+  <rect class="c1" x="70"   y="24" width="290" height="432" rx="36"/>
+  <rect class="c2" x="382"  y="24" width="290" height="432" rx="36"/>
+  <rect class="c3" x="694"  y="24" width="290" height="432" rx="36"/>
+  <rect class="c4" x="1006" y="24" width="290" height="432" rx="36"/>
+
+  <!-- stage titles + rules -->
+  <g class="stage">
+    <text x="215"  y="88">AUTHORIZATION</text>
+    <text x="527"  y="88">AUTOCOMPLETE</text>
+    <text x="839"  y="88">HOTEL SEARCH</text>
+    <text x="1151" y="88">BOOK</text>
+  </g>
+  <g class="rule">
+    <line x1="86"   y1="112" x2="344"  y2="112"/><line x1="86"   y1="272" x2="344"  y2="272"/>
+    <line x1="398"  y1="112" x2="656"  y2="112"/><line x1="398"  y1="272" x2="656"  y2="272"/>
+    <line x1="710"  y1="112" x2="968"  y2="112"/><line x1="710"  y1="272" x2="968"  y2="272"/>
+    <line x1="1022" y1="112" x2="1280" y2="112"/><line x1="1022" y1="272" x2="1280" y2="272"/>
+  </g>
+
+  <!-- arrows -->
+  <g class="arrow">
+    <path transform="translate(165 190)"  d="M0,-14 H52 V-30 L100,0 L52,30 V14 H0 L14,0 Z"/>
+    <path transform="translate(477 190)"  d="M0,-14 H52 V-30 L100,0 L52,30 V14 H0 L14,0 Z"/>
+    <path transform="translate(789 190)"  d="M0,-14 H52 V-30 L100,0 L52,30 V14 H0 L14,0 Z"/>
+    <path transform="translate(1101 190)" d="M0,-14 H52 V-30 L100,0 L52,30 V14 H0 L14,0 Z"/>
+  </g>
+
+  <!-- API call nodes -->
+  <circle class="node" cx="70"   cy="190" r="54"/>
+  <circle class="node" cx="371"  cy="190" r="54"/>
+  <circle class="node" cx="683"  cy="190" r="54"/>
+  <circle class="node" cx="995"  cy="190" r="54"/>
+  <circle class="node" cx="1296" cy="190" r="54"/>
+  <g class="call">
+    <text x="70"  y="188">GetAPI</text>    <text x="70"  y="206">Bearer</text>
+    <text x="371" y="188">GetGoogle</text> <text x="371" y="206">Prediction</text>
+    <text x="683" y="188">BeginHotel</text><text x="683" y="206">Search</text>
+    <text x="995" y="195">Book</text>
+  </g>
+  <polyline points="1276,192 1290,206 1318,172" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 1. Authorization -->
+  <circle class="dot" cx="98" cy="365" r="3.5"/>
+  <text class="item" x="112" y="370.5">GetAPIBearer</text>
+
+  <!-- 2. Autocomplete -->
+  <circle class="dot" cx="410" cy="352.5" r="3.5"/>
+  <text class="item" x="424" y="358">GetGooglePrediction</text>
+  <circle class="sub" cx="428" cy="377.5" r="3.2"/>
+  <text class="item" x="442" y="383">GetGooglePredictionDetails</text>
+
+  <!-- 3. Hotel Search -->
+  <circle class="dot" cx="722" cy="302.5" r="3.5"/>
+  <text class="item" x="736" y="308">BeginHotelSearch</text>
+  <circle class="sub" cx="740" cy="327.5" r="3.2"/>
+  <text class="item" x="754" y="333">GetHotels</text>
+  <circle class="dot" cx="722" cy="352.5" r="3.5"/>
+  <text class="item" x="736" y="358">HotelInfo</text>
+  <circle class="dot" cx="722" cy="377.5" r="3.5"/>
+  <text class="item" x="736" y="383">BeginOneHotelSearch</text>
+  <circle class="sub" cx="740" cy="402.5" r="3.2"/>
+  <text class="item" x="754" y="408">GetOneHotelSearchData</text>
+  <circle class="dot" cx="722" cy="427.5" r="3.5"/>
+  <text class="item" x="736" y="433">ChargeConditions</text>
+
+  <!-- 4. Book -->
+  <circle class="dot" cx="1034" cy="352.5" r="3.5"/>
+  <text class="item" x="1048" y="358">Book</text>
+  <circle class="dot" cx="1034" cy="377.5" r="3.5"/>
+  <text class="item" x="1048" y="383">BookComplete</text>
+</svg>

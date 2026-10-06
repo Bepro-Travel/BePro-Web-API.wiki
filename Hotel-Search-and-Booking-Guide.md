@@ -15,6 +15,8 @@ All routes below are relative to `BASE_URL` and live under `/backend/...` (e.g. 
 
 ## Execution Flow
 
+![Execution Flow](images/execution-flow.svg)
+
 ### 1. Authorization
 
 See [Authentication and Setup](Authentication-and-Setup) for how to obtain and use the Bearer token required by every endpoint below.
