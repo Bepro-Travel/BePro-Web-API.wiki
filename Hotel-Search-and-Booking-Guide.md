@@ -30,7 +30,7 @@ See [Autocomplete](Autocomplete) for turning free-text destination input into th
 | 3 | [`GetGooglePredictionDetails`](GetGooglePredictionDetails) | POST | Resolve a place to city/country/lat/lon |
 | 4 | [`BeginHotelSearch`](BeginHotelSearch) | POST | Start an async hotel search |
 | 5 | [`GetHotels`](GetHotels) | POST | Poll for hotel results |
-| 6 | [`HotelInfo`](HotelInfo) | POST | Get full hotel/room details |
+| 6 | [`HotelInfo`](HotelInfo) (Optional) | POST | Get full hotel/room details |
 | 7 | [`BeginOneHotelSearch`](BeginOneHotelSearch) | POST | Live re-check a room before booking |
 | 8 | [`GetOneHotelSearchData`](GetOneHotelSearchData) | POST | Poll the live re-check |
 | 9 | [`ChargeConditions`](ChargeConditions) | POST | Get cancellation policy for room(s) |
