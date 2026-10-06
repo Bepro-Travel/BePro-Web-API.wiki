@@ -13,33 +13,46 @@ This wiki documents the **Client API** — the public HTTP API used to search ho
 
 All routes below are relative to `BASE_URL` and live under `/backend/...` (e.g. `POST {BASE_URL}/backend/Hotels/BeginHotelSearch`).
 
-## Authorization
+## Execution Flow
+
+### 1. Authorization
 
 See [Authentication and Setup](Authentication-and-Setup) for how to obtain and use the Bearer token required by every endpoint below.
 
-## Autocomplete
+| Step | Endpoint | Method | Purpose |
+|---|---|---|---|
+| 1.1 | [`GetAPIBearer`](GetAPIBearer) | GET | Exchange Basic Auth for a Bearer JWT |
+
+### 2. Autocomplete
 
 See [Autocomplete](Autocomplete) for turning free-text destination input into the `city`/`id`/`lat`/`lon` values `BeginHotelSearch` needs.
 
-## Execution Flow
+| Step | Endpoint | Method | Purpose |
+|---|---|---|---|
+| 2.1 | [`GetGooglePrediction`](GetGooglePrediction) | POST | Free-text destination autocomplete |
+| 2.1.1 | [`GetGooglePredictionDetails`](GetGooglePredictionDetails) | POST | Resolve a place to city/country/lat/lon |
+
+### 3. Hotel Search
 
 | Step | Endpoint | Method | Purpose |
 |---|---|---|---|
-| 1 | [`GetAPIBearer`](GetAPIBearer) | GET | Exchange Basic Auth for a Bearer JWT |
-| 2 | [`GetGooglePrediction`](GetGooglePrediction) | POST | Free-text destination autocomplete |
-| 3 | [`GetGooglePredictionDetails`](GetGooglePredictionDetails) | POST | Resolve a place to city/country/lat/lon |
-| 4 | [`BeginHotelSearch`](BeginHotelSearch) | POST | Start an async hotel search |
-| 5 | [`GetHotels`](GetHotels) | POST | Poll for hotel results |
-| 6 | [`HotelInfo`](HotelInfo) | POST | Get full hotel/room details |
-| 7 | [`BeginOneHotelSearch`](BeginOneHotelSearch) | POST | Live re-check a room before booking |
-| 8 | [`GetOneHotelSearchData`](GetOneHotelSearchData) | POST | Poll the live re-check |
-| 9 | [`ChargeConditions`](ChargeConditions) | POST | Get cancellation policy for room(s) |
-| 10 | [`Book`](Book) | POST | Create a held (unpaid) booking |
-| 11 | [`BookComplete`](BookComplete) | POST | Confirm the booking with guest details and payment |
+| 3.1 | [`BeginHotelSearch`](BeginHotelSearch) | POST | Start an async hotel search |
+| 3.1.1 | [`GetHotels`](GetHotels) | POST | Poll for hotel results |
+| 3.2 | [`HotelInfo`](HotelInfo) | POST | Get full hotel/room details |
+| 3.3 | [`BeginOneHotelSearch`](BeginOneHotelSearch) | POST | Live re-check a room before booking |
+| 3.3.1 | [`GetOneHotelSearchData`](GetOneHotelSearchData) | POST | Poll the live re-check |
+| 3.4 | [`ChargeConditions`](ChargeConditions) | POST | Get cancellation policy for room(s) |
+
+### 4. Book
+
+| Step | Endpoint | Method | Purpose |
+|---|---|---|---|
+| 4.1 | [`Book`](Book) | POST | Create a held (unpaid) booking |
+| 4.2 | [`BookComplete`](BookComplete) | POST | Confirm the booking with guest details and payment |
 
 ## Example Projects
 
-Runnable examples of the full flow above (steps 1–10), one per language:
+Runnable examples of the full flow above (steps 1.1–4.1, i.e. everything up to and including `Book`), one per language:
 
 - [Python](https://github.com/Bepro-Travel/BePro-Web-API-Python-Example)
 - [cURL](https://github.com/Bepro-Travel/BePro-Web-API-Curl-Example)
