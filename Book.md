@@ -535,6 +535,526 @@ Parameters are sent as individual values rather than a JSON body (still via `POS
 }
 ```
 
+**Response Example for 1 Adult + 3 child - 5,8,10 years old**
+```json
+{
+    "revolut": false,
+    "revolutPrice": 0,
+    "revolutCurrency": null,
+    "revolutPriceSecond": 0,
+    "revolutCurrencySecond": null,
+    "revolutPriceLevel2": {
+        "revolutPrice": 0,
+        "revolutPriceSecond": 0
+    },
+    "orderHasBeenPaid": false,
+    "paymentError": null,
+    "privilegesInfo": {
+        "userGroupID": 70,
+        "creditCardAllowed": true,
+        "bookAllowed": true,
+        "proposalAllowed": false,
+        "agentType": "Default"
+    },
+    "credit2000PaymentInfo": null,
+    "roomClass": {
+        "suppDesc": "RateHawk",
+        "remarks": null,
+        "remCondition": null,
+        "status": "OK",
+        "desc": null,
+        "checkIn": "2026-11-25T12:00:00Z",
+        "checkOut": "2026-11-26T12:00:00Z",
+        "bToken": "",
+        "nights": 1,
+        "price": {
+            "currency": "USD",
+            "currencySymbol": null,
+            "value": 30.25,
+            "usd": 30.25,
+            "eur": 26.98,
+            "gbp": 22.83,
+            "loc": 94.98,
+            "llv": "0.8264462809917356",
+            "mv": "0.8264462809917356",
+            "priceAvg": 30.25,
+            "originalValue": 30.25,
+            "originalCurrency": "USD"
+        },
+        "cxl": {
+            "limitDate": "2026-11-19T00:00:00Z"
+        },
+        "hotelRooms": [
+            {
+                "tKey": "‡604‡604‡ostr‡bangkok_cozy_home_at_khaosan_road‡84ff31f0‡IL‡TH‡",
+                "gKey": null,
+                "bpHr": null,
+                "condition": null,
+                "localDesc": null,
+                "grp": null,
+                "brd": "breakfast",
+                "bdr": null,
+                "blc": null,
+                "typ": null,
+                "vew": null,
+                "bed": null,
+                "ada": null,
+                "pax": null,
+                "cat": "family, superior",
+                "sgl": null,
+                "shr": null,
+                "cap": null,
+                "sysDesc": null,
+                "bToken": "‡604‡604‡ostr‡bangkok_cozy_home_at_khaosan_road‡2026-11-25‡1‡USD‡‡room‡‡‡‡BB‡D4Y//9bBI1cs0Spwset2Hg==‡‡‡‡‡‡‡‡‡m-d788ffc5-5e84-5d68-9eda-87b8e9292790‡‡‡‡D4Y//9bBI1cs0Spwset2Hg==‡O1A3C‡‡1‡3‡5‡8‡1‡‡‡‡‡10‡0‡1‡‡Bangkok‡604‡RegionId‡13.7563309‡100.5017651‡50‡Bangkok Cozy Home at Khaosan Road‡h-176380b1-2f9e-5cd0-8f00-7dd013b449b9‡‡en‡13.760618‡100.500824‡BEPRO‡N‡ostr.en.TH.bangkok_cozy_home_at_khaosan_road‡0‡138‡IL‡TH‡2026-11-20‡",
+                "nonRefund": 0,
+                "availRooms": 30,
+                "ccMust": 0,
+                "code": null,
+                "desc": "Superior Family Room",
+                "numAdt": 1,
+                "numPax": 4,
+                "numCnn": 3,
+                "sysCode": "O1A3C",
+                "paxCodes": [
+                    1,
+                    2,
+                    3,
+                    4
+                ],
+                "suppliments": [],
+                "roomPriceBreakdown": [],
+                "priceChangeType": null
+            }
+        ],
+        "rcUniqueKey": "bbece3d1",
+        "board": {
+            "basis": {
+                "desc": "breakfast",
+                "code": "BB",
+                "descHtml": "<i class=\"fas fa-utensils\"></i>",
+                "localDesc": null
+            }
+        },
+        "hasNonRefundRoom": false
+    },
+    "hotel": {
+        "priority": {
+            "ppu": 0,
+            "suppBestVal": false,
+            "internalBestVal": 0,
+            "value": 9
+        },
+        "hotFacilities": [
+            "Smoking areas.Ticket assistance.No elevators.Reception desk"
+        ],
+        "info": {
+            "picture": "https://cdn.worldota.net/t/1024x768/content/06/fd/06fd44abc05d531cd8cbfb999e296e25705e0a8d.JPEG",
+            "cityName": "Bangkok",
+            "description": "Bangkok Cozy Home at Khaosan Road",
+            "remarks": null,
+            "remCondition": null,
+            "hotelFacility": null,
+            "roomFacility": ";;;;;;;;;;;;;;;;;;",
+            "hotelAttributes": "Smoking areas.Ticket assistance.No elevators.Reception desk",
+            "hotelTypes": null,
+            "hotelTreatments": null
+        },
+        "location": null,
+        "proposalPrice": 0,
+        "proposalComment": null,
+        "selectedRoomToken": "",
+        "rating": 0,
+        "name": null,
+        "itemCode": "bangkok_cozy_home_at_khaosan_road",
+        "currency": "USD",
+        "currencySign": "$",
+        "hotelDetails": null,
+        "freeCxl": true,
+        "images": [
+            {
+                "desc": "",
+                "imageLink": "https://cdn.worldota.net/t/1024x768/content/06/fd/06fd44abc05d531cd8cbfb999e296e25705e0a8d.JPEG"
+            },
+            {
+                "desc": "",
+                "imageLink": "https://cdn.worldota.net/t/1024x768/content/c8/98/c89837c235c092466bbac3507443283c16f7d151.JPEG"
+            },
+            {
+                "desc": "",
+                "imageLink": "https://cdn.worldota.net/t/1024x768/content/1a/ef/1aef96abd8acef1806d2cb7cc7442813211951dc.JPEG"
+            },
+            {
+                "desc": "",
+                "imageLink": "https://cdn.worldota.net/t/1024x768/content/ca/52/ca522fab455f760c5a27916fba20ce2623f2cd22.JPEG"
+            },
+            {
+                "desc": "",
+                "imageLink": "https://cdn.worldota.net/t/1024x768/content/4d/77/4d77e21e98ffb151f9882b575b725c33233cdc1b.JPEG"
+            },
+            {
+                "desc": "",
+                "imageLink": "https://cdn.worldota.net/t/1024x768/content/ce/84/ce84aec66696663cb79e6b2f11448351c18b74ff.JPEG"
+            },
+            {
+                "desc": "",
+                "imageLink": "https://cdn.worldota.net/t/1024x768/content/5f/9b/5f9b7934d851cb004e64e8f7a915479dfefc31c0.JPEG"
+            },
+            {
+                "desc": "",
+                "imageLink": "https://cdn.worldota.net/t/1024x768/content/69/01/69018c90d4cf7a18b5d3779cdb93c0af31bac656.JPEG"
+            },
+            {
+                "desc": "",
+                "imageLink": "https://cdn.worldota.net/t/1024x768/content/b1/d2/b1d2b141989f089a0ca25df6a7059af597981795.JPEG"
+            },
+            {
+                "desc": "",
+                "imageLink": "https://cdn.worldota.net/t/1024x768/content/10/4e/104e91f4be1b9f2bbb2dbadd02c4ab81c4e0a5cc.JPEG"
+            }
+        ],
+        "item": {
+            "sysSupp": "RateHawk",
+            "sysSuppCode": "ostr",
+            "code": "bangkok_cozy_home_at_khaosan_road",
+            "durl": null,
+            "bpid": "ostr‡en‡TH‡bangkok_cozy_home_at_khaosan_road",
+            "name": "Bangkok Cozy Home At Khaosan Road",
+            "numberOfReviews": 0,
+            "star": 3,
+            "starsHtml": "<div class=\"review_star_all\"><i class=\"fas fa-star gold-color\"></i><i class=\"fas fa-star gold-color\"></i><i class=\"fas fa-star gold-color\"></i><i class=\"far fa-star\"></i><i class=\"far fa-star\"></i></div>",
+            "consumerRating": 0,
+            "type": "H"
+        },
+        "addressInfo": {
+            "email": null,
+            "address": "311 Khwaeng Wat Bowon Niwet, Bangkok",
+            "city": "Bangkok",
+            "country": "TH",
+            "zip": "10200",
+            "phone": "66897910856"
+        },
+        "roomClasses": [
+            {
+                "suppDesc": "RateHawk",
+                "remarks": null,
+                "remCondition": null,
+                "status": "OK",
+                "desc": null,
+                "checkIn": "2026-11-25T12:00:00Z",
+                "checkOut": "2026-11-26T12:00:00Z",
+                "bToken": "",
+                "nights": 1,
+                "price": {
+                    "currency": "USD",
+                    "currencySymbol": null,
+                    "value": 30.25,
+                    "usd": 30.25,
+                    "eur": 26.98,
+                    "gbp": 22.83,
+                    "loc": 94.98,
+                    "llv": "0.8264462809917356",
+                    "mv": "0.8264462809917356",
+                    "priceAvg": 30.25,
+                    "originalValue": 30.25,
+                    "originalCurrency": "USD"
+                },
+                "cxl": {
+                    "limitDate": "2026-11-19T00:00:00Z"
+                },
+                "hotelRooms": [
+                    {
+                        "tKey": "‡604‡604‡ostr‡bangkok_cozy_home_at_khaosan_road‡84ff31f0‡IL‡TH‡",
+                        "gKey": null,
+                        "bpHr": null,
+                        "condition": null,
+                        "localDesc": null,
+                        "grp": null,
+                        "brd": "breakfast",
+                        "bdr": null,
+                        "blc": null,
+                        "typ": null,
+                        "vew": null,
+                        "bed": null,
+                        "ada": null,
+                        "pax": null,
+                        "cat": "family, superior",
+                        "sgl": null,
+                        "shr": null,
+                        "cap": null,
+                        "sysDesc": null,
+                        "bToken": "‡604‡604‡ostr‡bangkok_cozy_home_at_khaosan_road‡2026-11-25‡1‡USD‡‡room‡‡‡‡BB‡D4Y//9bBI1cs0Spwset2Hg==‡‡‡‡‡‡‡‡‡m-d788ffc5-5e84-5d68-9eda-87b8e9292790‡‡‡‡D4Y//9bBI1cs0Spwset2Hg==‡O1A3C‡‡1‡3‡5‡8‡1‡‡‡‡‡10‡0‡1‡‡Bangkok‡604‡RegionId‡13.7563309‡100.5017651‡50‡Bangkok Cozy Home at Khaosan Road‡h-176380b1-2f9e-5cd0-8f00-7dd013b449b9‡‡en‡13.760618‡100.500824‡BEPRO‡N‡ostr.en.TH.bangkok_cozy_home_at_khaosan_road‡0‡138‡IL‡TH‡2026-11-20‡",
+                        "nonRefund": 0,
+                        "availRooms": 30,
+                        "ccMust": 0,
+                        "code": null,
+                        "desc": "Superior Family Room",
+                        "numAdt": 1,
+                        "numPax": 4,
+                        "numCnn": 3,
+                        "sysCode": "O1A3C",
+                        "paxCodes": [],
+                        "suppliments": [],
+                        "roomPriceBreakdown": [],
+                        "priceChangeType": null
+                    }
+                ],
+                "rcUniqueKey": "bbece3d1",
+                "board": {
+                    "basis": {
+                        "desc": "breakfast",
+                        "code": "BB",
+                        "descHtml": "<i class=\"fas fa-utensils\"></i>",
+                        "localDesc": null
+                    }
+                },
+                "hasNonRefundRoom": false
+            },
+            {
+                "suppDesc": "RateHawk",
+                "remarks": null,
+                "remCondition": null,
+                "status": "OK",
+                "desc": null,
+                "checkIn": "2026-11-25T12:00:00Z",
+                "checkOut": "2026-11-26T12:00:00Z",
+                "bToken": "",
+                "nights": 1,
+                "price": {
+                    "currency": "USD",
+                    "currencySymbol": null,
+                    "value": 30.25,
+                    "usd": 30.25,
+                    "eur": 26.98,
+                    "gbp": 22.83,
+                    "loc": 94.98,
+                    "llv": "0.8264462809917356",
+                    "mv": "0.8264462809917356",
+                    "priceAvg": 30.25,
+                    "originalValue": 30.25,
+                    "originalCurrency": "USD"
+                },
+                "cxl": {
+                    "limitDate": "2026-11-19T00:00:00Z"
+                },
+                "hotelRooms": [
+                    {
+                        "tKey": "‡604‡604‡ostr‡bangkok_cozy_home_at_khaosan_road‡f6aa2808‡IL‡TH‡",
+                        "gKey": null,
+                        "bpHr": null,
+                        "condition": null,
+                        "localDesc": null,
+                        "grp": null,
+                        "brd": "breakfast",
+                        "bdr": "quadruple",
+                        "blc": null,
+                        "typ": null,
+                        "vew": null,
+                        "bed": null,
+                        "ada": null,
+                        "pax": null,
+                        "cat": "standard",
+                        "sgl": null,
+                        "shr": null,
+                        "cap": null,
+                        "sysDesc": null,
+                        "bToken": "‡604‡604‡ostr‡bangkok_cozy_home_at_khaosan_road‡2026-11-25‡1‡USD‡‡room‡‡‡‡BB‡D4Y//9bBI1cs0Spwset2Hg==‡‡‡‡‡‡‡‡‡m-dfd79b1c-bf3d-5d8a-877c-0aff75bc237d‡‡‡‡D4Y//9bBI1cs0Spwset2Hg==‡O1A3C‡‡1‡3‡5‡8‡1‡‡‡‡‡10‡0‡1‡‡Bangkok‡604‡RegionId‡13.7563309‡100.5017651‡50‡Bangkok Cozy Home at Khaosan Road‡h-7092562f-c65f-58a9-b4f5-54345c5fa045‡‡en‡13.760618‡100.500824‡BEPRO‡N‡ostr.en.TH.bangkok_cozy_home_at_khaosan_road‡0‡138‡IL‡TH‡2026-11-20‡",
+                        "nonRefund": 0,
+                        "availRooms": 30,
+                        "ccMust": 0,
+                        "code": null,
+                        "desc": "Standard Quadruple Room",
+                        "numAdt": 1,
+                        "numPax": 4,
+                        "numCnn": 3,
+                        "sysCode": "O1A3C",
+                        "paxCodes": [],
+                        "suppliments": [],
+                        "roomPriceBreakdown": [],
+                        "priceChangeType": null
+                    }
+                ],
+                "rcUniqueKey": "a0bf13c5",
+                "board": {
+                    "basis": {
+                        "desc": "breakfast",
+                        "code": "BB",
+                        "descHtml": "<i class=\"fas fa-utensils\"></i>",
+                        "localDesc": null
+                    }
+                },
+                "hasNonRefundRoom": false
+            }
+        ],
+        "htuKey": "6658acb0",
+        "position": {
+            "latitude": 13.760618,
+            "longitude": 100.500824,
+            "pip": "1",
+            "distance": 11140.77,
+            "distanceText": "the center"
+        },
+        "oneHotelSearchFailed": false
+    },
+    "cancellationPolicy": {
+        "date": "2026-11-19T00:00:00",
+        "desc": "Free cancellation before 2026-11-20\r\n&amp;lt;br /&amp;gt;End at:21/11/2026 16:59:00 UTC Amount: 0.00 USD ; \r\n&amp;lt;br /&amp;gt;Start at:21/11/2026 16:59:00 UTC Amount: 25.00 USD ; \r\n&amp;lt;br /&amp;gt;\r\nNon-included taxes:&amp;lt;br /&amp;gt;Price Change to: 30 USD",
+        "error": null,
+        "isPriceChange": false,
+        "currency": "USD",
+        "oldPrice": 30.25,
+        "newPrice": 0,
+        "infoGrossRateCurrency": null,
+        "infoGrossRate": 0
+    },
+    "paxes": [
+        {
+            "paxTypeCode": "ADT",
+            "paxCode": 1,
+            "tz": null,
+            "title": null,
+            "gender": "",
+            "firstName": null,
+            "lastName": null,
+            "dob": "2001-10-06T08:14:39.6410792+00:00",
+            "passportNumber": null,
+            "passportValidTill": null,
+            "citizenship": null,
+            "phone": null,
+            "phone2": null,
+            "address": null,
+            "note": null,
+            "email": null,
+            "email2": null,
+            "flightMeal": null,
+            "flightFF_AirlineCode": null,
+            "flightFF_Number": null,
+            "param_1": null,
+            "insurance": null,
+            "insuranceExtensions": null,
+            "idNumber": 0,
+            "numberOfInsuranceDays": 0,
+            "baggageOutbound": null,
+            "baggageInbound": null,
+            "suppliments": []
+        },
+        {
+            "paxTypeCode": "CNN",
+            "paxCode": 2,
+            "tz": null,
+            "title": null,
+            "gender": "",
+            "firstName": null,
+            "lastName": null,
+            "dob": "2021-10-06T08:14:39.6410822+00:00",
+            "passportNumber": null,
+            "passportValidTill": null,
+            "citizenship": null,
+            "phone": null,
+            "phone2": null,
+            "address": null,
+            "note": null,
+            "email": null,
+            "email2": null,
+            "flightMeal": null,
+            "flightFF_AirlineCode": null,
+            "flightFF_Number": null,
+            "param_1": null,
+            "insurance": null,
+            "insuranceExtensions": null,
+            "idNumber": 0,
+            "numberOfInsuranceDays": 0,
+            "baggageOutbound": null,
+            "baggageInbound": null,
+            "suppliments": []
+        },
+        {
+            "paxTypeCode": "CNN",
+            "paxCode": 3,
+            "tz": null,
+            "title": null,
+            "gender": "",
+            "firstName": null,
+            "lastName": null,
+            "dob": "2018-10-06T08:14:39.6410827+00:00",
+            "passportNumber": null,
+            "passportValidTill": null,
+            "citizenship": null,
+            "phone": null,
+            "phone2": null,
+            "address": null,
+            "note": null,
+            "email": null,
+            "email2": null,
+            "flightMeal": null,
+            "flightFF_AirlineCode": null,
+            "flightFF_Number": null,
+            "param_1": null,
+            "insurance": null,
+            "insuranceExtensions": null,
+            "idNumber": 0,
+            "numberOfInsuranceDays": 0,
+            "baggageOutbound": null,
+            "baggageInbound": null,
+            "suppliments": []
+        },
+        {
+            "paxTypeCode": "CNN",
+            "paxCode": 4,
+            "tz": null,
+            "title": null,
+            "gender": "",
+            "firstName": null,
+            "lastName": null,
+            "dob": "2016-10-06T08:14:39.6410831+00:00",
+            "passportNumber": null,
+            "passportValidTill": null,
+            "citizenship": null,
+            "phone": null,
+            "phone2": null,
+            "address": null,
+            "note": null,
+            "email": null,
+            "email2": null,
+            "flightMeal": null,
+            "flightFF_AirlineCode": null,
+            "flightFF_Number": null,
+            "param_1": null,
+            "insurance": null,
+            "insuranceExtensions": null,
+            "idNumber": 0,
+            "numberOfInsuranceDays": 0,
+            "baggageOutbound": null,
+            "baggageInbound": null,
+            "suppliments": []
+        }
+    ],
+    "owner": {
+        "firstName": null,
+        "lastName": null,
+        "email": null,
+        "phone": null,
+        "message": null
+    },
+    "currency": "USD",
+    "totalPrice": 30.25,
+    "orderId": 203007,
+    "orderSegmentId": 0,
+    "transactionId": null,
+    "multiOrderId": 0,
+    "getFromOwner": false,
+    "order": null,
+    "sessionExpired": false,
+    "statusGoToXX": false,
+    "statusIsOK": false,
+    "companyId": null,
+    "tripId": null,
+    "couponAmount": null,
+    "docket": null,
+    "tourSubject": null,
+    "hasErrors": false,
+    "errorMessage": null
+}
+```
 <img alt="image" src="https://github.com/user-attachments/assets/3ad17dab-3ba7-44eb-a157-abd53f923d15" />
 
 <img alt="image" src="https://github.com/user-attachments/assets/934f8981-831f-426e-b841-d507550193a7" />
